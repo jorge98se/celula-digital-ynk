@@ -42,7 +42,7 @@ th{text-align:left;padding:7px 9px;background:var(--bg3);color:var(--muted);font
 td{padding:7px 9px;border-bottom:1px solid var(--border);vertical-align:middle;}
 tr:last-child td{border-bottom:none;}
 .tbl-wrap{border:1px solid var(--border);border-radius:5px;overflow:hidden;}
-.tgl-group{display:flex;gap:3px;}
+.tgl-group{display:flex;gap:3px;flex-wrap:wrap;}
 .tgl{font-size:10px;padding:2px 8px;border-radius:3px;cursor:pointer;border:1px solid var(--border);background:var(--bg3);color:var(--muted);transition:all 0.15s;white-space:nowrap;}
 .tgl.g{background:rgba(34,197,94,0.15);border-color:var(--green);color:var(--green);}
 .tgl.y{background:rgba(234,179,8,0.15);border-color:var(--yellow);color:var(--yellow);}
@@ -56,7 +56,7 @@ tr:last-child td{border-bottom:none;}
 .card{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:12px 14px;}
 .card-label{font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.portada-wrap{display:flex;flex-direction:column;justify-content:center;flex:1;gap:18px;}
+.portada-wrap{display:flex;flex-direction:column;justify-content:center;flex:1;gap:16px;}
 .portada-title{font-size:30px;font-weight:700;letter-spacing:-0.02em;}
 .portada-title span{color:var(--accent);}
 .banner-selector{display:flex;flex-wrap:wrap;gap:7px;}
@@ -87,7 +87,7 @@ tr:last-child td{border-bottom:none;}
 .inherited{background:rgba(34,197,94,0.06);border-left:2px solid var(--green);}
 #hist-panel{position:absolute;inset:0;background:var(--bg);z-index:10;padding:20px 28px;overflow-y:auto;display:none;}
 #hist-panel.open{display:flex;flex-direction:column;gap:10px;}
-.hist-card{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:11px 14px;}
+.hist-card{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:11px 14px;cursor:pointer;transition:border-color 0.15s;}
 .hist-card:hover{border-color:var(--accent);}
 ::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
 #db-status{font-size:10px;padding:3px 8px;border-radius:3px;}
@@ -101,6 +101,16 @@ tr:last-child td{border-bottom:none;}
 .modal-input:focus{border-color:var(--accent);}
 .modal-btn{background:var(--accent);border:none;color:#fff;font-size:12px;font-weight:600;padding:9px 18px;border-radius:4px;cursor:pointer;width:100%;}
 .modal-note{font-size:10px;color:var(--muted);margin-top:8px;text-align:center;}
+/* WEEK NAVIGATOR */
+.week-nav{display:flex;align-items:center;gap:10px;}
+.week-nav-btn{background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:16px;width:30px;height:30px;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0;}
+.week-nav-btn:hover{border-color:var(--accent);color:var(--text);}
+.week-display{text-align:center;min-width:140px;}
+.week-display .wk-num{font-size:28px;font-weight:700;color:var(--accent);line-height:1;}
+.week-display .wk-label{font-size:10px;color:var(--muted);margin-top:2px;}
+.week-display .wk-current{font-size:9px;color:var(--green);margin-top:1px;}
+.week-display .wk-past{font-size:9px;color:var(--yellow);margin-top:1px;}
+.week-display .wk-future{font-size:9px;color:var(--blue);margin-top:1px;}
 </style>
 </head>
 <body>
@@ -108,10 +118,10 @@ tr:last-child td{border-bottom:none;}
   <div class="modal-box">
     <h2>Configurar base de datos</h2>
     <p>Para guardar sesiones en la nube necesitas conectar Supabase. Solo se hace una vez.<br><br>
-    1. Ve a <strong>supabase.com</strong> → New project<br>
-    2. En Settings → API copia la <strong>Project URL</strong> y la <strong>anon public key</strong></p>
+    1. Ve a <strong>supabase.com</strong> → Settings → API Keys<br>
+    2. Copia la <strong>Project URL</strong> y la <strong>Publishable key</strong></p>
     <input class="modal-input" id="sb-url" placeholder="Project URL (https://xxx.supabase.co)" type="text">
-    <input class="modal-input" id="sb-key" placeholder="anon public key" type="text">
+    <input class="modal-input" id="sb-key" placeholder="Publishable key (sb_publishable_...)" type="text">
     <button class="modal-btn" onclick="connectSupabase()">Conectar y guardar</button>
     <div class="modal-note">Se guarda en tu navegador — no necesitas repetir esto</div>
   </div>
@@ -123,7 +133,7 @@ tr:last-child td{border-bottom:none;}
       <div class="meta" id="header-meta">—</div>
     </div>
     <div style="display:flex;align-items:center;gap:12px;">
-      <span id="db-status" class="loading">⟳ Conectando BD...</span>
+      <span id="db-status" class="loading">⟳ Conectando...</span>
       <button class="btn" onclick="toggleHist()">Historial</button>
       <span class="save-ind" id="save-ind">—</span>
       <div class="timer-wrap">
@@ -141,12 +151,27 @@ tr:last-child td{border-bottom:none;}
       </div>
       <div id="hist-list"></div>
     </div>
+
+    <!-- SLIDE 0: PORTADA -->
     <div class="slide active" id="slide-0">
       <div class="portada-wrap">
         <div>
           <div class="portada-title">Célula Digital <span>YNK</span></div>
-          <div style="font-size:13px;color:var(--muted);margin-top:5px;" id="fecha-display">—</div>
-          <div style="font-size:12px;color:var(--muted);" id="semana-display">—</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="fecha-display">—</div>
+        </div>
+        <!-- WEEK NAVIGATOR -->
+        <div>
+          <div class="sec-label">Semana de la sesión</div>
+          <div class="week-nav">
+            <button class="week-nav-btn" onclick="changeWeek(-1)" title="Semana anterior">‹</button>
+            <div class="week-display">
+              <div class="wk-num" id="wk-num">—</div>
+              <div class="wk-label" id="wk-label">—</div>
+              <div id="wk-status"></div>
+            </div>
+            <button class="week-nav-btn" onclick="changeWeek(1)" title="Semana siguiente">›</button>
+            <button class="btn" onclick="goToCurrentWeek()" id="btn-hoy" style="display:none;font-size:10px;">Ir a hoy</button>
+          </div>
         </div>
         <div>
           <div class="sec-label">Banner de esta sesión</div>
@@ -171,12 +196,14 @@ tr:last-child td{border-bottom:none;}
           </div>
         </div>
         <div class="info-grid">
-          <div class="card"><div class="card-label">Semana</div><div id="semana-num" style="font-size:22px;font-weight:700;color:var(--accent);">—</div></div>
           <div class="card"><div class="card-label">Estado sesión</div><div id="estado-sesion" style="font-size:12px;margin-top:4px;color:var(--green);">Elige un banner</div></div>
+          <div class="card"><div class="card-label">Año</div><div id="wk-year" style="font-size:20px;font-weight:700;color:var(--accent);">—</div></div>
           <div class="card" style="cursor:pointer;" onclick="nuevaSemana()"><div class="card-label">Cerrar semana</div><div style="font-size:12px;margin-top:4px;color:var(--yellow);">→ Traspasar compromisos</div></div>
         </div>
       </div>
     </div>
+
+    <!-- SLIDE 1 -->
     <div class="slide" id="slide-1">
       <div class="slide-header"><div class="block-tag">Bloque 1</div><h1>Compromisos de la semana anterior</h1><div class="time-badge">0 – 5 min · Lidera: Digital Growth Manager</div></div>
       <div id="comp-ant-info" style="font-size:11px;color:var(--green);margin-bottom:9px;display:none;"></div>
@@ -189,8 +216,10 @@ tr:last-child td{border-bottom:none;}
       <div class="mt10"><div id="semaforo" class="semaforo"><div class="light"></div><span id="sem-txt">Marca el estado de cada compromiso</span></div></div>
       <div class="mt10 card"><div class="card-label">Bloqueos que impidieron ejecución</div><div contenteditable="true" data-placeholder="¿Qué impidió la ejecución? (opcional)" id="bloqueos-ant" style="font-size:12px;min-height:30px;margin-top:3px;"></div></div>
     </div>
+
+    <!-- SLIDE 2 -->
     <div class="slide" id="slide-2">
-      <div class="slide-header"><div class="block-tag">Bloque 2</div><h1>Pulso comercial y digital</h1><div class="time-badge">5 – 12 min · Lidera: Digital Growth Manager · Pre-cargado</div></div>
+      <div class="slide-header"><div class="block-tag">Bloque 2</div><h1>Pulso comercial y digital</h1><div class="time-badge">5 – 12 min · Lidera: Digital Growth Manager</div></div>
       <div class="sec-label">Métricas semana</div>
       <div class="tbl-wrap"><table><thead><tr><th style="width:22%">Métrica</th><th style="width:19%">LW real</th><th style="width:19%">LW objetivo</th><th style="width:20%">vs LY</th><th style="width:20%">vs LW ant.</th></tr></thead>
       <tbody>
@@ -205,6 +234,8 @@ tr:last-child td{border-bottom:none;}
       </div>
       <div class="mt10 card"><div class="card-label">Diagnóstico rápido del equipo</div><div contenteditable="true" id="diagnostico" data-placeholder="¿Algo que el equipo quiere agregar?" style="font-size:12px;min-height:30px;margin-top:3px;"></div></div>
     </div>
+
+    <!-- SLIDE 3 -->
     <div class="slide" id="slide-3">
       <div class="slide-header"><div class="block-tag">Bloque 3</div><h1>Paid media — estado de campañas</h1><div class="time-badge">12 – 19 min · Lidera: Performance Manager</div></div>
       <div class="tbl-wrap"><table><thead><tr><th style="width:22%">Campaña</th><th style="width:10%">Canal</th><th style="width:12%">POAS/ROAS</th><th style="width:12%">Vence</th><th style="width:44%">Acción</th></tr></thead>
@@ -220,6 +251,8 @@ tr:last-child td{border-bottom:none;}
         <div class="card" style="border-color:var(--accent);"><div class="card-label" style="color:var(--accent);">Decisiones tomadas en reunión</div><div contenteditable="true" id="dec-paid" data-placeholder="¿Qué se decidió?" style="font-size:12px;min-height:30px;margin-top:3px;"></div></div>
       </div>
     </div>
+
+    <!-- SLIDE 4 -->
     <div class="slide" id="slide-4">
       <div class="slide-header"><div class="block-tag">Bloque 4</div><h1>Implementación onsite y producto</h1><div class="time-badge">19 – 25 min · Category Manager + Product Manager</div></div>
       <div class="two-col">
@@ -248,6 +281,8 @@ tr:last-child td{border-bottom:none;}
         </div>
       </div>
     </div>
+
+    <!-- SLIDE 5 -->
     <div class="slide" id="slide-5">
       <div class="slide-header"><div class="block-tag">Bloque 5</div><h1>Foco de la semana</h1><div class="time-badge">25 – 28 min · Decide: Digital Growth Manager</div></div>
       <div style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;">La palanca prioritaria de esta semana es:</div>
@@ -258,6 +293,8 @@ tr:last-child td{border-bottom:none;}
         <div id="urg-desc" style="display:none;margin-top:8px;"><div contenteditable="true" id="urg-txt" data-placeholder="Describe qué cambió…" style="font-size:12px;min-height:28px;"></div></div>
       </div>
     </div>
+
+    <!-- SLIDE 6 -->
     <div class="slide" id="slide-6">
       <div class="slide-header"><div class="block-tag">Bloque 6</div><h1>Compromisos de la semana</h1><div class="time-badge">28 – 30 min · Cierra: Digital Growth Manager</div></div>
       <div class="tbl-wrap"><table><thead><tr><th style="width:5%">#</th><th style="width:45%">Compromiso</th><th style="width:25%">Dueño</th><th style="width:25%">Fecha ejecución</th></tr></thead>
@@ -295,15 +332,49 @@ tr:last-child td{border-bottom:none;}
     <button class="nav-btn" id="btn-next" onclick="nextS()">Siguiente →</button>
   </div>
 </div>
+
 <script>
 const SLIDES=[{id:'slide-0',label:'Portada'},{id:'slide-1',label:'Bloque 1 · Compromisos ant.'},{id:'slide-2',label:'Bloque 2 · Pulso comercial'},{id:'slide-3',label:'Bloque 3 · Paid media'},{id:'slide-4',label:'Bloque 4 · Onsite y producto'},{id:'slide-5',label:'Bloque 5 · Foco'},{id:'slide-6',label:'Bloque 6 · Compromisos'}];
 const BC={'Bold':{a:'#eab308',d:'rgba(234,179,8,0.12)'},'Belsport':{a:'#3b82f6',d:'rgba(59,130,246,0.12)'},'Bamers':{a:'#c47c5a',d:'rgba(196,124,90,0.12)'},'Drops':{a:'#f0f0f0',d:'rgba(240,240,240,0.08)'},'Antihuman':{a:'#ef4444',d:'rgba(239,68,68,0.12)'},'Hoka':{a:'#38bdf8',d:'rgba(56,189,248,0.12)'},'The Lab':{a:'#a0a0a0',d:'rgba(160,160,160,0.12)'}};
 let cur=0,tSec=1800,tOn=false,tInt=null,banner=null,saveTO=null,sb=null;
+let viewYear=null,viewWeek=null;
+
+// Week helpers
 function wk(d){d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));const y=new Date(Date.UTC(d.getUTCFullYear(),0,1));return Math.ceil((((d-y)/86400000)+1)/7);}
+function wkYear(d){d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));return d.getUTCFullYear();}
+function getMonday(year,week){const jan4=new Date(Date.UTC(year,0,4));const dayOfWeek=jan4.getUTCDay()||7;const monday=new Date(jan4);monday.setUTCDate(jan4.getUTCDate()-(dayOfWeek-1)+(week-1)*7);return monday;}
+function formatWeekRange(year,week){const mon=getMonday(year,week);const sun=new Date(mon);sun.setUTCDate(mon.getUTCDate()+6);const fmt=d=>d.toLocaleDateString('es-CL',{day:'2-digit',month:'short'});return `${fmt(mon)} – ${fmt(sun)}`;}
+
+function changeWeek(delta){
+  let w=viewWeek+delta,y=viewYear;
+  if(w>52){w=1;y++;}else if(w<1){w=52;y--;}
+  viewWeek=w;viewYear=y;
+  updateWeekDisplay();
+  if(banner)loadSession(banner);
+}
+function goToCurrentWeek(){
+  const n=new Date();viewWeek=wk(n);viewYear=wkYear(n);
+  updateWeekDisplay();
+  if(banner)loadSession(banner);
+}
+function updateWeekDisplay(){
+  const n=new Date();const curW=wk(n);const curY=wkYear(n);
+  document.getElementById('wk-num').textContent=`S${viewWeek}`;
+  document.getElementById('wk-label').textContent=formatWeekRange(viewYear,viewWeek);
+  document.getElementById('wk-year').textContent=viewYear;
+  document.getElementById('header-meta').textContent=`S${viewWeek} · ${viewYear}`;
+  const st=document.getElementById('wk-status');
+  const btnHoy=document.getElementById('btn-hoy');
+  if(viewWeek===curW&&viewYear===curY){st.className='wk-current';st.textContent='● Semana actual';btnHoy.style.display='none';}
+  else if(viewYear<curY||(viewYear===curY&&viewWeek<curW)){st.className='wk-past';st.textContent='↑ Semana pasada';btnHoy.style.display='block';}
+  else{st.className='wk-future';st.textContent='→ Semana futura';btnHoy.style.display='block';}
+}
+
 function g(id){return(document.getElementById(id)||{}).textContent||'';}
 function gi(id){return(document.getElementById(id)||{}).value||'';}
 function s(id,v){const e=document.getElementById(id);if(e)e.textContent=v||'';}
 function si(id,v){const e=document.getElementById(id);if(e)e.value=v||'';}
+
 async function initSupabase(){
   const url=localStorage.getItem('sb_url'),key=localStorage.getItem('sb_key');
   if(!url||!key){showSetup();return;}
@@ -319,7 +390,9 @@ async function connectSupabase(){
   if(!url||!key){alert('Ingresa ambos valores');return;}
   localStorage.setItem('sb_url',url);localStorage.setItem('sb_key',key);location.reload();
 }
-function dbKey(){const n=new Date();return `${banner}:${n.getFullYear()}:W${wk(n)}`;}
+
+function dbKey(){return `${banner}:${viewYear}:W${viewWeek}`;}
+
 function collectData(){
   return{session_key:dbKey(),banner,ts:new Date().toISOString(),
     c1t:g('c1t'),c1du:g('c1du'),c1f:g('c1f'),c2t:g('c2t'),c2du:g('c2du'),c2f:g('c2f'),c3t:g('c3t'),c3du:g('c3du'),c3f:g('c3f'),
@@ -334,6 +407,23 @@ function collectData(){
     c3n:g('c3n'),c3c:g('c3c'),c3p:g('c3p'),c3v:g('c3v'),c4n:g('c4n'),c4c:g('c4c'),c4p:g('c4p'),c4v:g('c4v'),
     c5n:g('c5n'),c5c:g('c5c'),c5p:g('c5p'),c5v:g('c5v'),semaforo:document.getElementById('sem-txt').textContent};
 }
+
+function clearFields(){
+  ['c1t','c1du','c1f','c2t','c2du','c2f','c3t','c3du','c3f','foco-field','bloqueos-ant','backlog','urg-txt',
+   'acelero','cayo','diagnostico','palanca','dec-paid','estado-sitio','novedades','accion1','accion2','camp-tienda',
+   'pa1t','pa1d','pa2t','pa2d','pa3t','pa3d',
+   'c1n','c1c','c1p','c1v','c2n','c2c','c2p','c2v','c3n','c3c','c3p','c3v','c4n','c4c','c4p','c4v','c5n','c5c','c5p','c5v'
+  ].forEach(id=>s(id,''));
+  ['m-vr','m-vo','m-vly','m-vlw','m-sr','m-so','m-sly','m-slw','m-cr','m-co','m-cly','m-clw','m-tr','m-to','m-tly','m-tlw'
+  ].forEach(id=>si(id,''));
+  document.querySelectorAll('.tgl').forEach(t=>t.classList.remove('g','y','r','b'));
+  document.querySelectorAll('#comp-ant-body tr').forEach(r=>r.classList.remove('inherited'));
+  document.getElementById('comp-ant-info').style.display='none';
+  document.getElementById('resumen-card').classList.remove('visible');
+  document.getElementById('semaforo').className='semaforo';
+  document.getElementById('sem-txt').textContent='Marca el estado de cada compromiso';
+}
+
 function restoreData(d){
   if(!d)return;
   s('c1t',d.c1t);s('c1du',d.c1du);s('c1f',d.c1f);s('c2t',d.c2t);s('c2du',d.c2du);s('c2f',d.c2f);s('c3t',d.c3t);s('c3du',d.c3du);s('c3f',d.c3f);
@@ -347,8 +437,13 @@ function restoreData(d){
   s('c1n',d.c1n);s('c1c',d.c1c);s('c1p',d.c1p);s('c1v',d.c1v);s('c2n',d.c2n);s('c2c',d.c2c);s('c2p',d.c2p);s('c2v',d.c2v);
   s('c3n',d.c3n);s('c3c',d.c3c);s('c3p',d.c3p);s('c3v',d.c3v);s('c4n',d.c4n);s('c4c',d.c4c);s('c4p',d.c4p);s('c4v',d.c4v);
   s('c5n',d.c5n);s('c5c',d.c5c);s('c5p',d.c5p);s('c5v',d.c5v);
+  // restore pa fields
+  if(d.pa1t)s('pa1t',d.pa1t);if(d.pa1d)s('pa1d',d.pa1d);
+  if(d.pa2t)s('pa2t',d.pa2t);if(d.pa2d)s('pa2d',d.pa2d);
+  if(d.pa3t)s('pa3t',d.pa3t);if(d.pa3d)s('pa3d',d.pa3d);
   if(d.compromisos_heredados)injectHeredados(d.compromisos_heredados,d.prev_semana);
 }
+
 async function save(){
   if(!banner||!sb)return;
   clearTimeout(saveTO);
@@ -359,60 +454,88 @@ async function save(){
   },800);
 }
 function setSaveInd(txt,ok){const el=document.getElementById('save-ind');el.textContent=txt;el.className='save-ind'+(ok?' ok':'');}
+
 async function loadSession(b){
   if(!sb)return;
-  const n=new Date(),k=`${b}:${n.getFullYear()}:W${wk(n)}`;
+  const k=`${b}:${viewYear}:W${viewWeek}`;
   setSaveInd('Cargando...',false);
+  clearFields();
   const{data}=await sb.from('sesiones').select('*').eq('session_key',k).single();
   if(data){restoreData(data);document.getElementById('estado-sesion').textContent='Sesión cargada ✓';setSaveInd('Listo',true);}
-  else{document.getElementById('estado-sesion').textContent='Nueva sesión';setSaveInd('Nueva sesión',false);}
+  else{document.getElementById('estado-sesion').textContent='Sesión vacía — lista para completar';setSaveInd('Sin datos',false);}
 }
+
 async function nuevaSemana(){
   if(!banner){alert('Primero selecciona un banner.');return;}
   const comps=[{t:g('c1t'),du:g('c1du'),f:g('c1f')},{t:g('c2t'),du:g('c2du'),f:g('c2f')},{t:g('c3t'),du:g('c3du'),f:g('c3f')}].filter(c=>c.t.trim());
   if(!comps.length){alert('No hay compromisos en el Bloque 6 para traspasar.');return;}
   await save();
-  const n=new Date(),w=wk(n),nw=(w%52)+1,ny=nw===1?n.getFullYear()+1:n.getFullYear();
+  let nw=viewWeek+1,ny=viewYear;
+  if(nw>52){nw=1;ny++;}
   const nk=`${banner}:${ny}:W${nw}`;
-  const nd={session_key:nk,banner,ts:new Date().toISOString(),
-    pa1t:comps[0]?.t,pa1d:comps[0]?.du,pa2t:comps[1]?.t,pa2d:comps[1]?.du,pa3t:comps[2]?.t,pa3d:comps[2]?.du,
-    compromisos_heredados:JSON.stringify(comps),prev_semana:`S${w}/${n.getFullYear()}`};
-  if(sb){const{error}=await sb.from('sesiones').upsert(nd,{onConflict:'session_key'});
+  let nd={};
+  try{const ex=await sb.from('sesiones').select('*').eq('session_key',nk).single();if(ex.data)nd=ex.data;}catch(e){}
+  nd.session_key=nk;nd.banner=banner;nd.ts=new Date().toISOString();
+  nd.pa1t=comps[0]?.t||'';nd.pa1d=comps[0]?.du||'';
+  nd.pa2t=comps[1]?.t||'';nd.pa2d=comps[1]?.du||'';
+  nd.pa3t=comps[2]?.t||'';nd.pa3d=comps[2]?.du||'';
+  nd.compromisos_heredados=JSON.stringify(comps);
+  nd.prev_semana=`S${viewWeek}/${viewYear}`;
+  const{error}=await sb.from('sesiones').upsert(nd,{onConflict:'session_key'});
   if(error)alert('Error: '+error.message);
-  else alert(`✓ Semana ${w} cerrada.\n→ Compromisos en Bloque 1 de S${nw}:\n${comps.map((c,i)=>`${i+1}. ${c.t}`).join('\n')}`);}
+  else{
+    alert(`✓ Semana ${viewWeek} cerrada.\n→ Compromisos en Bloque 1 de S${nw}/${ny}:\n${comps.map((c,i)=>`${i+1}. ${c.t}`).join('\n')}\n\nUsa las flechas ‹ › en la portada para navegar a S${nw}.`);
+  }
 }
+
 function injectHeredados(comps,prevSem){
   if(typeof comps==='string')try{comps=JSON.parse(comps);}catch(e){return;}
   [['pa1t','pa1d'],['pa2t','pa2d'],['pa3t','pa3d']].forEach(([tid,did],i)=>{
-    const c=comps[i];if(!c)return;s(tid,c.t||'');s(did,c.du||'');
-    const row=document.getElementById(tid)?.closest('tr');if(row)row.classList.add('inherited');
+    const c=comps[i];if(!c)return;
+    const te=document.getElementById(tid),de=document.getElementById(did);
+    if(te&&!te.textContent)te.textContent=c.t||'';
+    if(de&&!de.textContent)de.textContent=c.du||'';
+    const row=te?.closest('tr');if(row)row.classList.add('inherited');
   });
   const info=document.getElementById('comp-ant-info');
   if(info){info.textContent=`↓ Compromisos heredados de ${prevSem||'semana anterior'} — marcados en verde`;info.style.display='block';}
 }
+
 async function toggleHist(){
   const p=document.getElementById('hist-panel');
   if(p.classList.contains('open')){p.classList.remove('open');return;}
   p.classList.add('open');
   document.getElementById('hist-list').innerHTML='<div style="color:var(--muted);font-size:12px;">Cargando...</div>';
   if(!sb){document.getElementById('hist-list').innerHTML='<div style="color:var(--muted);">BD no conectada</div>';return;}
-  const{data}=await sb.from('sesiones').select('session_key,banner,ts,c1t,c2t,c3t,foco').order('ts',{ascending:false}).limit(30);
+  const{data}=await sb.from('sesiones').select('session_key,banner,ts,c1t,c2t,c3t,foco').order('ts',{ascending:false}).limit(50);
   if(!data?.length){document.getElementById('hist-list').innerHTML='<div style="color:var(--muted);font-size:12px;">No hay sesiones aún.</div>';return;}
   document.getElementById('hist-list').innerHTML='';
-  data.forEach(d=>{const comps=[d.c1t,d.c2t,d.c3t].filter(Boolean);
+  data.forEach(d=>{
+    const comps=[d.c1t,d.c2t,d.c3t].filter(Boolean);
+    const parts=d.session_key?.split(':');
     const div=document.createElement('div');div.className='hist-card';
-    div.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span style="font-size:12px;font-weight:600;color:var(--accent);">${d.banner||'—'}</span><span style="font-size:10px;color:var(--muted);">${d.session_key?.split(':').slice(1).join(' · ')||'—'} · ${d.ts?new Date(d.ts).toLocaleDateString('es-CL'):'—'}</span></div><div style="font-size:11px;line-height:1.6;">${comps.length?comps.map((c,i)=>`${i+1}. ${c}`).join('<br>'):'<span style="color:var(--muted)">Sin compromisos</span>'}</div>${d.foco?`<div style="margin-top:4px;font-size:10px;color:var(--accent);">Foco: ${d.foco}</div>`:''}`;
-    document.getElementById('hist-list').appendChild(div);});
+    div.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span style="font-size:12px;font-weight:600;color:var(--accent);">${d.banner||'—'}</span><span style="font-size:10px;color:var(--muted);">${parts?parts[3]+'/'+parts[2]:'—'} · ${d.ts?new Date(d.ts).toLocaleDateString('es-CL'):'—'}</span></div><div style="font-size:11px;line-height:1.6;">${comps.length?comps.map((c,i)=>`${i+1}. ${c}`).join('<br>'):'<span style="color:var(--muted)">Sin compromisos</span>'}</div>${d.foco?`<div style="margin-top:4px;font-size:10px;color:var(--accent);">Foco: ${d.foco}</div>`:''}`;
+    div.onclick=()=>{
+      if(parts&&banner===d.banner){
+        viewYear=parseInt(parts[2]);viewWeek=parseInt(parts[3].replace('W',''));
+        updateWeekDisplay();loadSession(d.banner);toggleHist();goS(0);
+      }
+    };
+    document.getElementById('hist-list').appendChild(div);
+  });
 }
+
 function buildDots(){const c=document.getElementById('dots');c.innerHTML='';SLIDES.forEach((sl,i)=>{const d=document.createElement('div');d.className='dot'+(i===cur?' active':'');d.onclick=()=>goS(i);c.appendChild(d);});}
 function updDots(){document.querySelectorAll('.dot').forEach((d,i)=>{d.className='dot'+(i===cur?' active':i<cur?' done':'');});}
 function updNav(){document.getElementById('btn-prev').disabled=cur===0;document.getElementById('btn-next').disabled=cur===SLIDES.length-1;document.getElementById('slide-label').textContent=SLIDES[cur].label;updDots();}
 function goS(n){document.getElementById(SLIDES[cur].id).classList.remove('active');cur=n;document.getElementById(SLIDES[cur].id).classList.add('active');updNav();}
 function nextS(){if(cur<SLIDES.length-1)goS(cur+1);}
 function prevS(){if(cur>0)goS(cur-1);}
+
 function updTimer(){const m=Math.floor(tSec/60),sec=tSec%60,el=document.getElementById('timer');el.textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');el.className=tSec<=120?'urgent':tSec<=300?'warning':'';}
 function toggleTimer(){if(tOn){clearInterval(tInt);tOn=false;document.getElementById('timer-btn').textContent='▶ Reanudar';}else{tOn=true;document.getElementById('timer-btn').textContent='⏸ Pausar';tInt=setInterval(()=>{if(tSec>0){tSec--;updTimer();}else{clearInterval(tInt);tOn=false;document.getElementById('timer-btn').textContent='▶ Iniciar';}},1000);}}
 function resetTimer(){clearInterval(tInt);tOn=false;tSec=1800;updTimer();document.getElementById('timer-btn').textContent='▶ Iniciar';}
+
 function selectBanner(el,silent){
   document.querySelectorAll('.banner-opt').forEach(b=>{b.classList.remove('selected');b.style.background='';});
   el.classList.add('selected');banner=el.dataset.banner;
@@ -421,8 +544,9 @@ function selectBanner(el,silent){
   document.documentElement.style.setProperty('--accent-dim',c.d);
   el.style.background=c.a;el.style.color='#111';
   document.getElementById('header-banner').textContent=banner;
-  if(!silent)loadSession(banner);save();
+  if(!silent)loadSession(banner);
 }
+
 function tp(el){el.classList.toggle('present');save();}
 function tgl(el,cls){el.parentElement.querySelectorAll('.tgl').forEach(t=>t.classList.remove('g','y','r','b'));el.classList.add(cls);updSemaforo();save();}
 function updSemaforo(){
@@ -446,21 +570,22 @@ function mostrarRes(){
 }
 function exportar(){
   const foco=(g('foco-field')||'').trim()||'(sin definir)',sem=document.getElementById('sem-txt').textContent;
-  let txt=`--- CÉLULA DIGITAL YNK · ${(banner||'').toUpperCase()} ---\n${g('fecha-display')} · ${g('semana-display')}\n\n📊 COMPROMISOS ANTERIORES: ${sem}\n\n🎯 FOCO DE LA SEMANA:\n${foco}\n\n✅ COMPROMISOS:\n`;
+  let txt=`--- CÉLULA DIGITAL YNK · ${(banner||'').toUpperCase()} · S${viewWeek}/${viewYear} ---\n\n📊 COMPROMISOS ANTERIORES: ${sem}\n\n🎯 FOCO DE LA SEMANA:\n${foco}\n\n✅ COMPROMISOS:\n`;
   for(let i=1;i<=3;i++){const t=g('c'+i+'t').trim(),d=g('c'+i+'du').trim(),f=g('c'+i+'f').trim();if(t||d||f)txt+=`${i}. ${t||'—'} → ${d||'—'} · ${f||'—'}\n`;}
   navigator.clipboard.writeText(txt).then(()=>{const btn=document.querySelector('.export-btn'),orig=btn.textContent;btn.textContent='✓ Copiado';setTimeout(()=>btn.textContent=orig,2000);}).catch(()=>alert(txt));
 }
 function toggleBacklog(){const b=document.getElementById('backlog-body'),t=document.querySelector('.backlog-toggle');b.classList.toggle('open');t.textContent=b.classList.contains('open')?'▾ Backlog (compromisos que no entraron)':'▸ Backlog (compromisos que no entraron)';}
+
 document.addEventListener('input',()=>save());
 document.addEventListener('click',e=>{if(e.target.classList.contains('tgl')||e.target.classList.contains('participant'))save();});
 document.addEventListener('keydown',e=>{const a=document.activeElement;if(a&&(a.isContentEditable||a.tagName==='INPUT'))return;if(e.key==='ArrowRight')nextS();if(e.key==='ArrowLeft')prevS();});
+
 (function(){
   buildDots();updNav();updTimer();
-  const n=new Date(),w=wk(n),opts={day:'2-digit',month:'long',year:'numeric'};
-  s('fecha-display',n.toLocaleDateString('es-CL',opts));
-  s('semana-display',`Semana ${w} · ${n.getFullYear()}`);
-  s('semana-num',`S${w}`);
-  document.getElementById('header-meta').textContent=n.toLocaleDateString('es-CL',opts)+' · Semana '+w;
+  const n=new Date();
+  viewWeek=wk(n);viewYear=wkYear(n);
+  document.getElementById('fecha-display').textContent=n.toLocaleDateString('es-CL',{day:'2-digit',month:'long',year:'numeric'});
+  updateWeekDisplay();
   initSupabase();
 })();
 </script>
