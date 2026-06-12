@@ -13,77 +13,57 @@ body{background:var(--bg);color:var(--text);font-family:'SF Pro Display','Segoe 
 #header{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--border);background:var(--bg2);flex-shrink:0;gap:8px;}
 .banner-name{font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
 .meta{font-size:10px;color:var(--muted);}
+.btn{background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:11px;padding:5px 10px;border-radius:6px;cursor:pointer;white-space:nowrap;}
+.btn:hover,.btn:active{border-color:var(--accent);color:var(--text);}
 .timer-wrap{display:flex;align-items:center;gap:6px;flex-shrink:0;}
 #timer{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;}
 #timer.warning{color:var(--yellow);}#timer.urgent{color:var(--red);}
-.btn{background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:11px;padding:5px 10px;border-radius:6px;cursor:pointer;white-space:nowrap;}
-.btn:hover,.btn:active{border-color:var(--accent);color:var(--text);}
 #slides{flex:1;overflow:hidden;position:relative;}
 .slide{position:absolute;inset:0;padding:16px;display:none;overflow-y:auto;overflow-x:hidden;background:var(--bg);-webkit-overflow-scrolling:touch;}
 .slide.active{display:flex;flex-direction:column;gap:12px;}
 #nav{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--border);background:var(--bg2);flex-shrink:0;}
-.nav-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text);font-size:12px;padding:8px 16px;border-radius:6px;cursor:pointer;min-width:90px;}
-.nav-btn:hover,.nav-btn:active{border-color:var(--accent);}
+.nav-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text);font-size:12px;padding:8px 14px;border-radius:6px;cursor:pointer;}
 .nav-btn:disabled{opacity:0.3;cursor:default;}
-.dots{display:flex;gap:5px;align-items:center;}
+.dots{display:flex;gap:4px;align-items:center;}
 .dot{width:5px;height:5px;border-radius:50%;background:var(--border);cursor:pointer;}
 .dot.active{background:var(--accent);width:14px;border-radius:3px;}
 .dot.done{background:var(--green);}
 .slide-label{font-size:10px;color:var(--muted);text-align:center;}
 .slide-header{flex-shrink:0;}
 .block-tag{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:2px;}
-.slide-header h1{font-size:18px;font-weight:600;line-height:1.2;}
+.slide-header h1{font-size:17px;font-weight:600;line-height:1.2;}
 .time-badge{display:inline-block;font-size:10px;color:var(--muted);background:var(--bg3);border:1px solid var(--border);padding:2px 8px;border-radius:3px;margin-top:4px;}
-[contenteditable]{outline:none;min-height:20px;}
-[contenteditable]:focus{background:rgba(59,130,246,0.06);border-radius:3px;padding:2px 4px;}
+[contenteditable]{outline:none;min-height:18px;}
+[contenteditable]:focus{background:rgba(59,130,246,0.06);border-radius:3px;padding:1px 3px;}
 [contenteditable]:empty:before{content:attr(data-placeholder);color:var(--muted);font-style:italic;}
-/* MOBILE TABLE → CARD layout */
-.tbl-wrap{border:1px solid var(--border);border-radius:8px;overflow:hidden;}
-table{width:100%;border-collapse:collapse;font-size:12px;}
-th{text-align:left;padding:6px 8px;background:var(--bg3);color:var(--muted);font-size:9px;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1px solid var(--border);font-weight:500;}
-td{padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:middle;}
-tr:last-child td{border-bottom:none;}
-/* Commitment rows as cards on mobile */
-.comp-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;}
-.comp-card.inherited{border-left:3px solid var(--green);background:rgba(34,197,94,0.05);}
-.comp-card-num{font-size:10px;color:var(--muted);font-weight:600;}
-.comp-card-field{display:flex;flex-direction:column;gap:2px;}
-.comp-card-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;}
-.comp-card-val{font-size:13px;}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px;}
+.card-label{font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
 .tgl-group{display:flex;gap:4px;flex-wrap:wrap;}
 .tgl{font-size:11px;padding:5px 10px;border-radius:6px;cursor:pointer;border:1px solid var(--border);background:var(--bg3);color:var(--muted);transition:all 0.15s;white-space:nowrap;}
-.tgl:active{opacity:0.7;}
 .tgl.g{background:rgba(34,197,94,0.15);border-color:var(--green);color:var(--green);}
 .tgl.y{background:rgba(234,179,8,0.15);border-color:var(--yellow);color:var(--yellow);}
 .tgl.r{background:rgba(239,68,68,0.15);border-color:var(--red);color:var(--red);}
 .tgl.b{background:rgba(59,130,246,0.15);border-color:var(--blue);color:var(--blue);}
-.metric-input{background:var(--bg3);border:1px solid var(--border);border-radius:4px;width:100%;color:var(--text);font-size:13px;font-family:inherit;outline:none;padding:6px 8px;}
-.metric-input:focus{border-color:var(--accent);}
 .semaforo{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;border:1px solid var(--border);font-size:12px;}
 .semaforo .light{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
 .sv .light{background:var(--green);}.sa .light{background:var(--yellow);}.sr .light{background:var(--red);}
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px;}
-.card-label{font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.sec-label{font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
 .portada-wrap{display:flex;flex-direction:column;flex:1;gap:16px;padding-bottom:8px;}
 .portada-title{font-size:26px;font-weight:700;letter-spacing:-0.02em;}
 .portada-title span{color:var(--accent);}
 .banner-selector{display:flex;flex-wrap:wrap;gap:7px;}
-.banner-opt{padding:8px 16px;border-radius:6px;cursor:pointer;border:1px solid var(--border);font-size:13px;font-weight:600;background:var(--bg3);transition:all 0.15s;}
-.banner-opt:active{opacity:0.7;}
+.banner-opt{padding:7px 14px;border-radius:6px;cursor:pointer;border:1px solid var(--border);font-size:13px;font-weight:600;background:var(--bg3);transition:all 0.15s;}
 .participant-list{display:flex;flex-wrap:wrap;gap:6px;}
 .participant{display:flex;align-items:center;gap:5px;padding:7px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg3);cursor:pointer;font-size:12px;user-select:none;}
-.participant:active{opacity:0.7;}
 .participant.present{border-color:var(--green);color:var(--green);}
-.participant .ck{opacity:0;}
-.participant.present .ck{opacity:1;}
+.participant .ck{opacity:0;}.participant.present .ck{opacity:1;}
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .foco-field{display:flex;align-items:center;justify-content:center;border:2px dashed var(--border);border-radius:10px;font-size:17px;font-weight:600;color:var(--muted);padding:20px;text-align:center;min-height:80px;transition:all 0.2s;}
 .foco-field:focus,.foco-field:not(:empty){color:var(--text);border-color:var(--accent);border-style:solid;background:var(--accent-dim);}
 .foco-field:empty:before{content:attr(data-placeholder);font-size:13px;font-style:italic;}
-.sec-label{font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
 .export-btn{background:var(--accent);border:none;color:#fff;font-size:13px;font-weight:600;padding:12px 16px;border-radius:8px;cursor:pointer;flex:1;}
 .cierre-btn{background:var(--green);border:none;color:#111;font-size:13px;font-weight:700;padding:12px 16px;border-radius:8px;cursor:pointer;flex:1;}
-.backlog-toggle{font-size:11px;color:var(--muted);cursor:pointer;padding:6px 0;display:inline-flex;align-items:center;gap:4px;}
+.backlog-toggle{font-size:11px;color:var(--muted);cursor:pointer;padding:5px 0;display:inline-flex;align-items:center;gap:4px;}
 .backlog-body{display:none;}.backlog-body.open{display:block;margin-top:8px;}
 #resumen-card{display:none;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;}
 #resumen-card.visible{display:block;}
@@ -93,15 +73,22 @@ tr:last-child td{border-bottom:none;}
 .res-item .rv{font-size:12px;font-weight:500;}
 .save-ind{font-size:10px;color:var(--muted);}
 .save-ind.ok{color:var(--green);}
+.comp-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;}
+.comp-card.inherited{border-left:3px solid var(--green);background:rgba(34,197,94,0.05);}
+.comp-card-num{font-size:10px;color:var(--muted);font-weight:600;}
+.comp-card-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;}
+.comp-card-val{font-size:13px;}
+.camp-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px;}
+.camp-name{font-size:13px;font-weight:500;flex:1;}
+.camp-meta{font-size:10px;color:var(--muted);}
 .inherited-info{font-size:11px;color:var(--green);padding:6px 10px;background:rgba(34,197,94,0.08);border-radius:6px;}
 #hist-panel{position:absolute;inset:0;background:var(--bg);z-index:10;padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;flex-direction:column;gap:10px;}
 #hist-panel.open{display:flex;}
 .hist-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px;cursor:pointer;}
-.hist-card:active{border-color:var(--accent);}
 ::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
 #db-status{font-size:10px;padding:3px 8px;border-radius:3px;white-space:nowrap;}
 #db-status.ok{color:var(--green);}#db-status.err{color:var(--red);}#db-status.loading{color:var(--yellow);}
-#setup-modal{position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:0;}
+#setup-modal{position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:100;display:flex;align-items:flex-end;justify-content:center;}
 #setup-modal.hidden{display:none;}
 .modal-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px 16px 0 0;padding:24px;width:100%;max-width:600px;}
 .modal-box h2{font-size:17px;font-weight:600;margin-bottom:6px;}
@@ -110,7 +97,6 @@ tr:last-child td{border-bottom:none;}
 .modal-input:focus{border-color:var(--accent);}
 .modal-btn{background:var(--accent);border:none;color:#fff;font-size:14px;font-weight:600;padding:14px;border-radius:8px;cursor:pointer;width:100%;}
 .modal-note{font-size:10px;color:var(--muted);margin-top:8px;text-align:center;}
-/* WEEK NAV */
 .week-nav{display:flex;align-items:center;gap:10px;}
 .week-nav-btn{background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:20px;width:42px;height:42px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .week-nav-btn:active{border-color:var(--accent);color:var(--text);}
@@ -120,60 +106,72 @@ tr:last-child td{border-bottom:none;}
 .wk-current{font-size:10px;color:var(--green);margin-top:1px;}
 .wk-past{font-size:10px;color:var(--yellow);margin-top:1px;}
 .wk-future{font-size:10px;color:var(--blue);margin-top:1px;}
-/* METRICS grid on mobile */
-.metrics-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+
+/* METRICS TABLE — visible on desktop, hidden on mobile */
+.metrics-table-wrap{display:none;}
+.metrics-table-wrap table{width:100%;border-collapse:collapse;font-size:12px;}
+.metrics-table-wrap th{text-align:left;padding:7px 9px;background:var(--bg3);color:var(--muted);font-size:9px;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1px solid var(--border);font-weight:500;}
+.metrics-table-wrap td{padding:7px 9px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.metrics-table-wrap tr:last-child td{border-bottom:none;}
+.metrics-table-wrap .tbl-wrap{border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.m-inp{background:transparent;border:none;width:90px;color:var(--text);font-size:12px;font-family:inherit;outline:none;text-align:right;padding:0;}
+.m-inp:focus{background:rgba(59,130,246,0.08);border-radius:2px;}
+.m-inp-mob{background:transparent;border:none;width:100%;color:var(--text);font-size:12px;font-family:inherit;outline:none;text-align:right;padding:0;}
+.m-inp-mob:focus{background:rgba(59,130,246,0.08);border-radius:2px;}
+
+/* METRICS CARDS — visible on mobile, hidden on desktop */
+.metrics-cards-wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .metric-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px;}
-.metric-card .mc-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;}
-.metric-card .mc-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
-.metric-card .mc-key{font-size:10px;color:var(--muted);}
-.metric-card input{background:transparent;border:none;width:70px;color:var(--text);font-size:12px;font-family:inherit;outline:none;text-align:right;}
-.metric-card input:focus{background:rgba(59,130,246,0.08);border-radius:2px;}
-/* campaign cards */
-.camp-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px;}
-.camp-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
-.camp-name{font-size:13px;font-weight:500;flex:1;}
-.camp-meta{font-size:10px;color:var(--muted);}
-/* two col on larger phones */
-@media(min-width:480px){
-  .info-grid{grid-template-columns:1fr 1fr 1fr;}
-  .slide{padding:20px;}
-  #header{padding:10px 20px;}
-  #nav{padding:10px 20px;}
-}
-/* Desktop */
+.mc-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;font-weight:600;}
+.mc-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:4px;}
+.mc-key{font-size:10px;color:var(--muted);flex-shrink:0;}
+
+/* PRESUPUESTO BLOCK */
+.presup-grid{display:grid;grid-template-columns:1fr;gap:8px;}
+.presup-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px;}
+.presup-label{font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:600;}
+.presup-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);gap:8px;}
+.presup-row:last-child{border-bottom:none;}
+.presup-key{font-size:11px;color:var(--muted);}
+.presup-val{font-size:12px;font-weight:500;text-align:right;}
+.presup-inp{background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:12px;font-family:inherit;outline:none;padding:4px 8px;width:120px;text-align:right;}
+.presup-inp:focus{border-color:var(--accent);}
+.calc-result{background:rgba(59,130,246,0.08);border:1px solid var(--accent);border-radius:8px;padding:14px;}
+.calc-result .cr-label{font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;font-weight:600;}
+.calc-result .cr-num{font-size:24px;font-weight:700;color:var(--accent);}
+.calc-result .cr-desc{font-size:11px;color:var(--muted);margin-top:3px;}
+.calc-result .cr-detail{font-size:11px;color:var(--text);margin-top:8px;line-height:1.6;}
+
+/* CAMPAIGN CARDS */
+.camp-cards-wrap{display:flex;flex-direction:column;gap:8px;}
+
+/* DESKTOP overrides */
 @media(min-width:768px){
   .slide{padding:20px 28px;}
   #header{padding:10px 20px;}
+  #nav{padding:10px 20px;}
   .slide-header h1{font-size:20px;}
   .portada-title{font-size:30px;}
-  /* show classic table layout on desktop */
-  .tbl-wrap table{display:table;}
-  .comp-cards-wrap{display:none;}
-  .metrics-grid{display:none;}
-  .metrics-table-wrap{display:block!important;}
-  .camp-cards-wrap{display:none;}
-  .camp-table-wrap{display:block!important;}
-  .tgl{font-size:10px;padding:2px 8px;}
+  .metrics-table-wrap{display:block;}
+  .metrics-cards-wrap{display:none;}
+  .presup-grid{grid-template-columns:1fr 1fr;}
+  .info-grid{grid-template-columns:1fr 1fr 1fr;}
+  .tgl{font-size:10px;padding:3px 8px;}
   .export-btn,.cierre-btn{font-size:12px;padding:8px 16px;}
 }
-/* Hide desktop elements on mobile */
-.metrics-table-wrap{display:none;}
-.comp-cards-wrap{display:flex;flex-direction:column;gap:8px;}
-.camp-table-wrap{display:none;}
-.camp-cards-wrap{display:flex;flex-direction:column;gap:8px;}
 </style>
 </head>
 <body>
 <div id="setup-modal">
   <div class="modal-box">
     <h2>Configurar base de datos</h2>
-    <p>Para guardar sesiones en la nube, conecta Supabase una vez.<br><br>
-    1. Ve a <strong>supabase.com</strong> → Settings → API Keys<br>
-    2. Copia la <strong>Project URL</strong> y la <strong>Publishable key</strong></p>
-    <input class="modal-input" id="sb-url" placeholder="Project URL (https://xxx.supabase.co)" type="url" inputmode="url">
-    <input class="modal-input" id="sb-key" placeholder="Publishable key (sb_publishable_...)" type="text">
+    <p>Conecta Supabase una sola vez.<br><br>
+    1. <strong>supabase.com</strong> → Settings → API Keys<br>
+    2. Copia <strong>Project URL</strong> y <strong>Publishable key</strong></p>
+    <input class="modal-input" id="sb-url" placeholder="https://xxx.supabase.co" type="url">
+    <input class="modal-input" id="sb-key" placeholder="sb_publishable_..." type="text">
     <button class="modal-btn" onclick="connectSupabase()">Conectar y guardar</button>
-    <div class="modal-note">Se guarda en tu navegador — no necesitas repetir esto</div>
+    <div class="modal-note">Se guarda en tu navegador</div>
   </div>
 </div>
 
@@ -183,10 +181,10 @@ tr:last-child td{border-bottom:none;}
       <div class="banner-name" id="header-banner">Yáneken</div>
       <div class="meta" id="header-meta">—</div>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+    <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
       <span id="db-status" class="loading">⟳</span>
       <button class="btn" onclick="toggleHist()">≡</button>
-      <span class="save-ind" id="save-ind" style="font-size:10px;"></span>
+      <span class="save-ind" id="save-ind"></span>
       <div class="timer-wrap">
         <div id="timer">30:00</div>
         <button class="btn" id="timer-btn" onclick="toggleTimer()">▶</button>
@@ -196,11 +194,10 @@ tr:last-child td{border-bottom:none;}
   </div>
 
   <div id="slides" style="position:relative;">
-    <!-- HISTORY -->
     <div id="hist-panel">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-shrink:0;">
         <div style="font-size:16px;font-weight:600;">Historial</div>
-        <button class="btn" onclick="toggleHist()" style="padding:8px 14px;">✕ Cerrar</button>
+        <button class="btn" onclick="toggleHist()">✕ Cerrar</button>
       </div>
       <div id="hist-list"></div>
     </div>
@@ -257,34 +254,33 @@ tr:last-child td{border-bottom:none;}
       </div>
     </div>
 
-    <!-- SLIDE 1 -->
+    <!-- SLIDE 1: COMPROMISOS ANTERIORES -->
     <div class="slide" id="slide-1">
       <div class="slide-header"><div class="block-tag">Bloque 1</div><h1>Compromisos semana anterior</h1><div class="time-badge">0–5 min · Digital Growth Manager</div></div>
       <div id="comp-ant-info" class="inherited-info" style="display:none;"></div>
-      <!-- Mobile: cards -->
-      <div class="comp-cards-wrap" id="prev-cards">
+      <div style="display:flex;flex-direction:column;gap:8px;">
         <div class="comp-card" id="prev-card-1">
           <div style="display:flex;justify-content:space-between;align-items:center;"><span class="comp-card-num">#1</span><div class="tgl-group"><div class="tgl" onclick="tgl(this,'g')">✅</div><div class="tgl" onclick="tgl(this,'y')">⚠️</div><div class="tgl" onclick="tgl(this,'r')">❌</div></div></div>
-          <div class="comp-card-field"><div class="comp-card-label">Compromiso</div><div contenteditable="true" data-placeholder="Viene de semana anterior" id="pa1t" class="comp-card-val"></div></div>
+          <div><div class="comp-card-label">Compromiso</div><div contenteditable="true" data-placeholder="Viene de semana anterior" id="pa1t" class="comp-card-val"></div></div>
           <div style="display:flex;gap:8px;">
-            <div class="comp-card-field" style="flex:1;"><div class="comp-card-label">Dueño</div><div contenteditable="true" data-placeholder="Dueño" id="pa1d" style="font-size:12px;"></div></div>
-            <div class="comp-card-field" style="flex:1;"><div class="comp-card-label">Nota</div><div contenteditable="true" data-placeholder="Nota…" style="font-size:12px;"></div></div>
+            <div style="flex:1;"><div class="comp-card-label">Dueño</div><div contenteditable="true" data-placeholder="Dueño" id="pa1d" style="font-size:12px;"></div></div>
+            <div style="flex:1;"><div class="comp-card-label">Nota</div><div contenteditable="true" data-placeholder="Nota…" style="font-size:12px;"></div></div>
           </div>
         </div>
         <div class="comp-card" id="prev-card-2">
           <div style="display:flex;justify-content:space-between;align-items:center;"><span class="comp-card-num">#2</span><div class="tgl-group"><div class="tgl" onclick="tgl(this,'g')">✅</div><div class="tgl" onclick="tgl(this,'y')">⚠️</div><div class="tgl" onclick="tgl(this,'r')">❌</div></div></div>
-          <div class="comp-card-field"><div class="comp-card-label">Compromiso</div><div contenteditable="true" data-placeholder="Viene de semana anterior" id="pa2t" class="comp-card-val"></div></div>
+          <div><div class="comp-card-label">Compromiso</div><div contenteditable="true" data-placeholder="Viene de semana anterior" id="pa2t" class="comp-card-val"></div></div>
           <div style="display:flex;gap:8px;">
-            <div class="comp-card-field" style="flex:1;"><div class="comp-card-label">Dueño</div><div contenteditable="true" data-placeholder="Dueño" id="pa2d" style="font-size:12px;"></div></div>
-            <div class="comp-card-field" style="flex:1;"><div class="comp-card-label">Nota</div><div contenteditable="true" data-placeholder="Nota…" style="font-size:12px;"></div></div>
+            <div style="flex:1;"><div class="comp-card-label">Dueño</div><div contenteditable="true" data-placeholder="Dueño" id="pa2d" style="font-size:12px;"></div></div>
+            <div style="flex:1;"><div class="comp-card-label">Nota</div><div contenteditable="true" data-placeholder="Nota…" style="font-size:12px;"></div></div>
           </div>
         </div>
         <div class="comp-card" id="prev-card-3">
           <div style="display:flex;justify-content:space-between;align-items:center;"><span class="comp-card-num">#3</span><div class="tgl-group"><div class="tgl" onclick="tgl(this,'g')">✅</div><div class="tgl" onclick="tgl(this,'y')">⚠️</div><div class="tgl" onclick="tgl(this,'r')">❌</div></div></div>
-          <div class="comp-card-field"><div class="comp-card-label">Compromiso</div><div contenteditable="true" data-placeholder="Viene de semana anterior" id="pa3t" class="comp-card-val"></div></div>
+          <div><div class="comp-card-label">Compromiso</div><div contenteditable="true" data-placeholder="Viene de semana anterior" id="pa3t" class="comp-card-val"></div></div>
           <div style="display:flex;gap:8px;">
-            <div class="comp-card-field" style="flex:1;"><div class="comp-card-label">Dueño</div><div contenteditable="true" data-placeholder="Dueño" id="pa3d" style="font-size:12px;"></div></div>
-            <div class="comp-card-field" style="flex:1;"><div class="comp-card-label">Nota</div><div contenteditable="true" data-placeholder="Nota…" style="font-size:12px;"></div></div>
+            <div style="flex:1;"><div class="comp-card-label">Dueño</div><div contenteditable="true" data-placeholder="Dueño" id="pa3d" style="font-size:12px;"></div></div>
+            <div style="flex:1;"><div class="comp-card-label">Nota</div><div contenteditable="true" data-placeholder="Nota…" style="font-size:12px;"></div></div>
           </div>
         </div>
       </div>
@@ -292,106 +288,214 @@ tr:last-child td{border-bottom:none;}
       <div class="card"><div class="card-label">Bloqueos que impidieron ejecución</div><div contenteditable="true" data-placeholder="¿Qué impidió la ejecución? (opcional)" id="bloqueos-ant" style="font-size:13px;min-height:36px;margin-top:4px;"></div></div>
     </div>
 
-    <!-- SLIDE 2 -->
+    <!-- SLIDE 2: PULSO COMERCIAL -->
     <div class="slide" id="slide-2">
-      <div class="slide-header"><div class="block-tag">Bloque 2</div><h1>Pulso comercial y digital</h1><div class="time-badge">5–12 min · Digital Growth Manager</div></div>
-      <!-- Mobile metrics -->
-      <div class="metrics-grid">
+      <div class="slide-header"><div class="block-tag">Bloque 2</div><h1>Pulso comercial y digital</h1><div class="time-badge">5–12 min · Digital Growth Manager · Pre-cargado</div></div>
+
+      <!-- DESKTOP TABLE -->
+      <div class="metrics-table-wrap">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              <th style="width:18%">Métrica</th>
+              <th style="width:16%">Real LW</th>
+              <th style="width:16%">Presupuesto</th>
+              <th style="width:16%">vs LW ant.</th>
+              <th style="width:17%">vs misma S año ant.</th>
+              <th style="width:17%">Gap vs presup.</th>
+            </tr></thead>
+            <tbody>
+              <tr><td style="color:var(--muted);font-size:10px;text-transform:uppercase;font-weight:600;">Venta $</td>
+                <td><input class="m-inp" id="d-vr" placeholder="—" oninput="calcGap('v');calcSesiones()"></td>
+                <td><input class="m-inp" id="d-vp" placeholder="—" oninput="calcGap('v');calcSesiones()"></td>
+                <td><input class="m-inp" id="d-vlw" placeholder="%" oninput="cpct(this)"></td>
+                <td><input class="m-inp" id="d-vly" placeholder="%" oninput="cpct(this)"></td>
+                <td><span id="d-vgap" style="font-size:11px;color:var(--muted);">—</span></td></tr>
+              <tr><td style="color:var(--muted);font-size:10px;text-transform:uppercase;font-weight:600;">Margen %</td>
+                <td><input class="m-inp" id="d-mr" placeholder="—" oninput="calcGap('m')"></td>
+                <td><input class="m-inp" id="d-mp" placeholder="—" oninput="calcGap('m')"></td>
+                <td><input class="m-inp" id="d-mlw" placeholder="%" oninput="cpct(this)"></td>
+                <td><input class="m-inp" id="d-mly" placeholder="%" oninput="cpct(this)"></td>
+                <td><span id="d-mgap" style="font-size:11px;color:var(--muted);">—</span></td></tr>
+              <tr><td style="color:var(--muted);font-size:10px;text-transform:uppercase;font-weight:600;">Contribución $</td>
+                <td><input class="m-inp" id="d-cr" placeholder="—" oninput="calcGap('c')"></td>
+                <td><input class="m-inp" id="d-cp" placeholder="—" oninput="calcGap('c')"></td>
+                <td><input class="m-inp" id="d-clw" placeholder="%" oninput="cpct(this)"></td>
+                <td><input class="m-inp" id="d-cly" placeholder="%" oninput="cpct(this)"></td>
+                <td><span id="d-cgap" style="font-size:11px;color:var(--muted);">—</span></td></tr>
+              <tr><td style="color:var(--muted);font-size:10px;text-transform:uppercase;font-weight:600;">Sesiones</td>
+                <td><input class="m-inp" id="d-sr" placeholder="—" oninput="calcSesiones()"></td>
+                <td><input class="m-inp" id="d-sp" placeholder="—"></td>
+                <td><input class="m-inp" id="d-slw" placeholder="%" oninput="cpct(this)"></td>
+                <td><input class="m-inp" id="d-sly" placeholder="%" oninput="cpct(this)"></td>
+                <td>—</td></tr>
+              <tr><td style="color:var(--muted);font-size:10px;text-transform:uppercase;font-weight:600;">Tasa conv. %</td>
+                <td><input class="m-inp" id="d-tcr" placeholder="—" oninput="calcSesiones()"></td>
+                <td><input class="m-inp" id="d-tcp" placeholder="—"></td>
+                <td><input class="m-inp" id="d-tclw" placeholder="%" oninput="cpct(this)"></td>
+                <td><input class="m-inp" id="d-tcly" placeholder="%" oninput="cpct(this)"></td>
+                <td>—</td></tr>
+              <tr><td style="color:var(--muted);font-size:10px;text-transform:uppercase;font-weight:600;">Ticket prom. $</td>
+                <td><input class="m-inp" id="d-txr" placeholder="—" oninput="calcSesiones()"></td>
+                <td><input class="m-inp" id="d-txp" placeholder="—"></td>
+                <td><input class="m-inp" id="d-txlw" placeholder="%" oninput="cpct(this)"></td>
+                <td><input class="m-inp" id="d-txly" placeholder="%" oninput="cpct(this)"></td>
+                <td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MOBILE CARDS -->
+      <div class="metrics-cards-wrap">
         <div class="metric-card">
           <div class="mc-label">Venta $</div>
-          <div class="mc-row"><span class="mc-key">Real</span><input type="text" id="m-vr" placeholder="—"></div>
-          <div class="mc-row"><span class="mc-key">Obj.</span><input type="text" id="m-vo" placeholder="—"></div>
-          <div class="mc-row"><span class="mc-key">vs LY</span><input type="text" id="m-vly" placeholder="%" oninput="cpct(this)"></div>
-          <div class="mc-row"><span class="mc-key">vs LW</span><input type="text" id="m-vlw" placeholder="%" oninput="cpct(this)"></div>
+          <div class="mc-row"><span class="mc-key">Real</span><input class="m-inp-mob" id="m-vr" placeholder="—" oninput="calcGap('v');calcSesiones()"></div>
+          <div class="mc-row"><span class="mc-key">Presup.</span><input class="m-inp-mob" id="m-vp" placeholder="—" oninput="calcGap('v');calcSesiones()"></div>
+          <div class="mc-row"><span class="mc-key">vs LW</span><input class="m-inp-mob" id="m-vlw" placeholder="%" oninput="cpct(this)"></div>
+          <div class="mc-row"><span class="mc-key">vs LY S</span><input class="m-inp-mob" id="m-vly" placeholder="%" oninput="cpct(this)"></div>
+          <div class="mc-row"><span class="mc-key">Gap</span><span id="m-vgap" style="font-size:11px;color:var(--muted);">—</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-label">Margen %</div>
+          <div class="mc-row"><span class="mc-key">Real</span><input class="m-inp-mob" id="m-mr" placeholder="—" oninput="calcGap('m')"></div>
+          <div class="mc-row"><span class="mc-key">Presup.</span><input class="m-inp-mob" id="m-mp" placeholder="—" oninput="calcGap('m')"></div>
+          <div class="mc-row"><span class="mc-key">vs LW</span><input class="m-inp-mob" id="m-mlw" placeholder="%" oninput="cpct(this)"></div>
+          <div class="mc-row"><span class="mc-key">vs LY S</span><input class="m-inp-mob" id="m-mly" placeholder="%" oninput="cpct(this)"></div>
+          <div class="mc-row"><span class="mc-key">Gap</span><span id="m-mgap" style="font-size:11px;color:var(--muted);">—</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-label">Contribución $</div>
+          <div class="mc-row"><span class="mc-key">Real</span><input class="m-inp-mob" id="m-cr" placeholder="—" oninput="calcGap('c')"></div>
+          <div class="mc-row"><span class="mc-key">Presup.</span><input class="m-inp-mob" id="m-cp" placeholder="—" oninput="calcGap('c')"></div>
+          <div class="mc-row"><span class="mc-key">vs LW</span><input class="m-inp-mob" id="m-clw" placeholder="%" oninput="cpct(this)"></div>
+          <div class="mc-row"><span class="mc-key">vs LY S</span><input class="m-inp-mob" id="m-cly" placeholder="%" oninput="cpct(this)"></div>
+          <div class="mc-row"><span class="mc-key">Gap</span><span id="m-cgap" style="font-size:11px;color:var(--muted);">—</span></div>
         </div>
         <div class="metric-card">
           <div class="mc-label">Sesiones</div>
-          <div class="mc-row"><span class="mc-key">Real</span><input type="text" id="m-sr" placeholder="—"></div>
-          <div class="mc-row"><span class="mc-key">Obj.</span><input type="text" id="m-so" placeholder="—"></div>
-          <div class="mc-row"><span class="mc-key">vs LY</span><input type="text" id="m-sly" placeholder="%" oninput="cpct(this)"></div>
-          <div class="mc-row"><span class="mc-key">vs LW</span><input type="text" id="m-slw" placeholder="%" oninput="cpct(this)"></div>
+          <div class="mc-row"><span class="mc-key">Real</span><input class="m-inp-mob" id="m-sr" placeholder="—" oninput="calcSesiones()"></div>
+          <div class="mc-row"><span class="mc-key">Presup.</span><input class="m-inp-mob" id="m-sp" placeholder="—"></div>
+          <div class="mc-row"><span class="mc-key">vs LW</span><input class="m-inp-mob" id="m-slw" placeholder="%" oninput="cpct(this)"></div>
+          <div class="mc-row"><span class="mc-key">vs LY S</span><input class="m-inp-mob" id="m-sly" placeholder="%" oninput="cpct(this)"></div>
         </div>
         <div class="metric-card">
-          <div class="mc-label">Conversión</div>
-          <div class="mc-row"><span class="mc-key">Real</span><input type="text" id="m-cr" placeholder="—"></div>
-          <div class="mc-row"><span class="mc-key">Obj.</span><input type="text" id="m-co" placeholder="—"></div>
-          <div class="mc-row"><span class="mc-key">vs LY</span><input type="text" id="m-cly" placeholder="%" oninput="cpct(this)"></div>
-          <div class="mc-row"><span class="mc-key">vs LW</span><input type="text" id="m-clw" placeholder="%" oninput="cpct(this)"></div>
+          <div class="mc-label">Tasa conv. %</div>
+          <div class="mc-row"><span class="mc-key">Real</span><input class="m-inp-mob" id="m-tcr" placeholder="—" oninput="calcSesiones()"></div>
+          <div class="mc-row"><span class="mc-key">Presup.</span><input class="m-inp-mob" id="m-tcp" placeholder="—"></div>
+          <div class="mc-row"><span class="mc-key">vs LW</span><input class="m-inp-mob" id="m-tclw" placeholder="%" oninput="cpct(this)"></div>
+          <div class="mc-row"><span class="mc-key">vs LY S</span><input class="m-inp-mob" id="m-tcly" placeholder="%" oninput="cpct(this)"></div>
         </div>
         <div class="metric-card">
-          <div class="mc-label">Ticket prom.</div>
-          <div class="mc-row"><span class="mc-key">Real</span><input type="text" id="m-tr" placeholder="—"></div>
-          <div class="mc-row"><span class="mc-key">Obj.</span><input type="text" id="m-to" placeholder="—"></div>
-          <div class="mc-row"><span class="mc-key">vs LY</span><input type="text" id="m-tly" placeholder="%" oninput="cpct(this)"></div>
-          <div class="mc-row"><span class="mc-key">vs LW</span><input type="text" id="m-tlw" placeholder="%" oninput="cpct(this)"></div>
+          <div class="mc-label">Ticket prom. $</div>
+          <div class="mc-row"><span class="mc-key">Real</span><input class="m-inp-mob" id="m-txr" placeholder="—" oninput="calcSesiones()"></div>
+          <div class="mc-row"><span class="mc-key">Presup.</span><input class="m-inp-mob" id="m-txp" placeholder="—"></div>
+          <div class="mc-row"><span class="mc-key">vs LW</span><input class="m-inp-mob" id="m-txlw" placeholder="%" oninput="cpct(this)"></div>
+          <div class="mc-row"><span class="mc-key">vs LY S</span><input class="m-inp-mob" id="m-txly" placeholder="%" oninput="cpct(this)"></div>
         </div>
       </div>
-      <div class="card" style="border-left:3px solid var(--green);"><div class="card-label" style="color:var(--green);">↑ Aceleró esta semana</div><div contenteditable="true" id="acelero" data-placeholder="Categoría o marca + número" style="font-size:13px;min-height:30px;margin-top:4px;"></div></div>
-      <div class="card" style="border-left:3px solid var(--red);"><div class="card-label" style="color:var(--red);">↓ Cayó esta semana</div><div contenteditable="true" id="cayo" data-placeholder="Categoría o marca + número" style="font-size:13px;min-height:30px;margin-top:4px;"></div></div>
-      <div class="card"><div class="card-label">Diagnóstico del equipo</div><div contenteditable="true" id="diagnostico" data-placeholder="¿Algo que agregar?" style="font-size:13px;min-height:36px;margin-top:4px;"></div></div>
+
+      <div class="card" style="border-left:3px solid var(--green);"><div class="card-label" style="color:var(--green);">↑ Aceleró esta semana</div><div contenteditable="true" id="acelero" data-placeholder="Categoría o marca + número" style="font-size:13px;min-height:28px;margin-top:4px;"></div></div>
+      <div class="card" style="border-left:3px solid var(--red);"><div class="card-label" style="color:var(--red);">↓ Cayó esta semana</div><div contenteditable="true" id="cayo" data-placeholder="Categoría o marca + número" style="font-size:13px;min-height:28px;margin-top:4px;"></div></div>
+      <div class="card"><div class="card-label">Diagnóstico del equipo</div><div contenteditable="true" id="diagnostico" data-placeholder="¿Algo que el equipo quiere agregar?" style="font-size:13px;min-height:36px;margin-top:4px;"></div></div>
     </div>
 
-    <!-- SLIDE 3 -->
+    <!-- SLIDE 3: PRESUPUESTO -->
     <div class="slide" id="slide-3">
-      <div class="slide-header"><div class="block-tag">Bloque 3</div><h1>Paid media — campañas</h1><div class="time-badge">12–19 min · Performance Manager</div></div>
+      <div class="slide-header"><div class="block-tag">Bloque 2B</div><h1>Presupuesto y sesiones necesarias</h1><div class="time-badge">12–15 min · Digital Growth Manager</div></div>
+
+      <div class="presup-grid">
+        <div class="presup-card">
+          <div class="presup-label">Presupuesto semana</div>
+          <div class="presup-row"><span class="presup-key">Venta objetivo $</span><input class="presup-inp" id="p-venta" placeholder="Ej: 15.000.000" oninput="calcSesiones()"></div>
+          <div class="presup-row"><span class="presup-key">Contribución objetivo $</span><input class="presup-inp" id="p-contrib" placeholder="Ej: 4.500.000"></div>
+          <div class="presup-row"><span class="presup-key">Margen objetivo %</span><input class="presup-inp" id="p-margen" placeholder="Ej: 42%"></div>
+          <div class="presup-row" style="margin-top:6px;border-top:1px solid var(--border);padding-top:10px;border-bottom:none;">
+            <span class="presup-key" style="font-size:10px;color:var(--muted);">TC real (del Bloque 2)</span>
+            <span id="ref-tc" style="font-size:11px;color:var(--muted);">—</span>
+          </div>
+          <div class="presup-row" style="border-bottom:none;">
+            <span class="presup-key" style="font-size:10px;color:var(--muted);">TX real (del Bloque 2)</span>
+            <span id="ref-tx" style="font-size:11px;color:var(--muted);">—</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="calc-result" id="calc-result">
+            <div class="cr-label">Sesiones necesarias para llegar al objetivo</div>
+            <div class="cr-num" id="calc-sesiones">—</div>
+            <div class="cr-desc" id="calc-desc">Ingresa la venta objetivo y los datos del Bloque 2</div>
+            <div class="cr-detail" id="calc-detail"></div>
+          </div>
+          <div class="card" style="margin-top:10px;">
+            <div class="card-label">Brechas y acciones de sesiones</div>
+            <div contenteditable="true" id="presup-notas" data-placeholder="¿Qué canal o campaña puede mover las sesiones? ¿Cuánto hay que crecer?" style="font-size:13px;min-height:60px;margin-top:4px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: PAID MEDIA -->
+    <div class="slide" id="slide-4">
+      <div class="slide-header"><div class="block-tag">Bloque 3</div><h1>Paid media — campañas</h1><div class="time-badge">15–22 min · Performance Manager</div></div>
       <div class="camp-cards-wrap">
-        <div class="camp-card" id="camp-card-1">
-          <div class="camp-card-header"><div contenteditable="true" id="c1n" data-placeholder="Nombre campaña" class="camp-name"></div><div contenteditable="true" id="c1c" data-placeholder="Meta/Gads" class="camp-meta"></div></div>
+        <div class="camp-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><div contenteditable="true" id="c1n" data-placeholder="Nombre campaña" class="camp-name"></div><div contenteditable="true" id="c1c" data-placeholder="Meta/Gads" class="camp-meta"></div></div>
           <div style="display:flex;gap:8px;"><div style="flex:1;"><div class="comp-card-label">POAS/ROAS</div><div contenteditable="true" id="c1p" data-placeholder="x.x" style="font-size:13px;"></div></div><div style="flex:1;"><div class="comp-card-label">Vence</div><div contenteditable="true" id="c1v" data-placeholder="DD/MM" style="font-size:13px;"></div></div></div>
           <div class="tgl-group"><div class="tgl" onclick="tgl(this,'g')">✅ Mantener</div><div class="tgl" onclick="tgl(this,'y')">🔄 Renovar</div><div class="tgl" onclick="tgl(this,'b')">📈 Escalar</div><div class="tgl" onclick="tgl(this,'r')">⏸ Pausar</div></div>
         </div>
-        <div class="camp-card" id="camp-card-2">
-          <div class="camp-card-header"><div contenteditable="true" id="c2n" data-placeholder="Nombre campaña" class="camp-name"></div><div contenteditable="true" id="c2c" data-placeholder="Meta/Gads" class="camp-meta"></div></div>
+        <div class="camp-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><div contenteditable="true" id="c2n" data-placeholder="Nombre campaña" class="camp-name"></div><div contenteditable="true" id="c2c" data-placeholder="Meta/Gads" class="camp-meta"></div></div>
           <div style="display:flex;gap:8px;"><div style="flex:1;"><div class="comp-card-label">POAS/ROAS</div><div contenteditable="true" id="c2p" data-placeholder="x.x" style="font-size:13px;"></div></div><div style="flex:1;"><div class="comp-card-label">Vence</div><div contenteditable="true" id="c2v" data-placeholder="DD/MM" style="font-size:13px;"></div></div></div>
           <div class="tgl-group"><div class="tgl" onclick="tgl(this,'g')">✅ Mantener</div><div class="tgl" onclick="tgl(this,'y')">🔄 Renovar</div><div class="tgl" onclick="tgl(this,'b')">📈 Escalar</div><div class="tgl" onclick="tgl(this,'r')">⏸ Pausar</div></div>
         </div>
-        <div class="camp-card" id="camp-card-3">
-          <div class="camp-card-header"><div contenteditable="true" id="c3n" data-placeholder="Nombre campaña" class="camp-name"></div><div contenteditable="true" id="c3c" data-placeholder="Meta/Gads" class="camp-meta"></div></div>
+        <div class="camp-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><div contenteditable="true" id="c3n" data-placeholder="Nombre campaña" class="camp-name"></div><div contenteditable="true" id="c3c" data-placeholder="Meta/Gads" class="camp-meta"></div></div>
           <div style="display:flex;gap:8px;"><div style="flex:1;"><div class="comp-card-label">POAS/ROAS</div><div contenteditable="true" id="c3p" data-placeholder="x.x" style="font-size:13px;"></div></div><div style="flex:1;"><div class="comp-card-label">Vence</div><div contenteditable="true" id="c3v" data-placeholder="DD/MM" style="font-size:13px;"></div></div></div>
           <div class="tgl-group"><div class="tgl" onclick="tgl(this,'g')">✅ Mantener</div><div class="tgl" onclick="tgl(this,'y')">🔄 Renovar</div><div class="tgl" onclick="tgl(this,'b')">📈 Escalar</div><div class="tgl" onclick="tgl(this,'r')">⏸ Pausar</div></div>
         </div>
-        <div class="camp-card" id="camp-card-4">
-          <div class="camp-card-header"><div contenteditable="true" id="c4n" data-placeholder="Nombre campaña" class="camp-name"></div><div contenteditable="true" id="c4c" data-placeholder="Meta/Gads" class="camp-meta"></div></div>
+        <div class="camp-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><div contenteditable="true" id="c4n" data-placeholder="Nombre campaña" class="camp-name"></div><div contenteditable="true" id="c4c" data-placeholder="Meta/Gads" class="camp-meta"></div></div>
           <div style="display:flex;gap:8px;"><div style="flex:1;"><div class="comp-card-label">POAS/ROAS</div><div contenteditable="true" id="c4p" data-placeholder="x.x" style="font-size:13px;"></div></div><div style="flex:1;"><div class="comp-card-label">Vence</div><div contenteditable="true" id="c4v" data-placeholder="DD/MM" style="font-size:13px;"></div></div></div>
           <div class="tgl-group"><div class="tgl" onclick="tgl(this,'g')">✅ Mantener</div><div class="tgl" onclick="tgl(this,'y')">🔄 Renovar</div><div class="tgl" onclick="tgl(this,'b')">📈 Escalar</div><div class="tgl" onclick="tgl(this,'r')">⏸ Pausar</div></div>
         </div>
-        <div class="camp-card" id="camp-card-5">
-          <div class="camp-card-header"><div contenteditable="true" id="c5n" data-placeholder="Nombre campaña" class="camp-name"></div><div contenteditable="true" id="c5c" data-placeholder="Meta/Gads" class="camp-meta"></div></div>
+        <div class="camp-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><div contenteditable="true" id="c5n" data-placeholder="Nombre campaña" class="camp-name"></div><div contenteditable="true" id="c5c" data-placeholder="Meta/Gads" class="camp-meta"></div></div>
           <div style="display:flex;gap:8px;"><div style="flex:1;"><div class="comp-card-label">POAS/ROAS</div><div contenteditable="true" id="c5p" data-placeholder="x.x" style="font-size:13px;"></div></div><div style="flex:1;"><div class="comp-card-label">Vence</div><div contenteditable="true" id="c5v" data-placeholder="DD/MM" style="font-size:13px;"></div></div></div>
           <div class="tgl-group"><div class="tgl" onclick="tgl(this,'g')">✅ Mantener</div><div class="tgl" onclick="tgl(this,'y')">🔄 Renovar</div><div class="tgl" onclick="tgl(this,'b')">📈 Escalar</div><div class="tgl" onclick="tgl(this,'r')">⏸ Pausar</div></div>
         </div>
       </div>
-      <div class="card"><div class="card-label">Palanca disponible (Performance Manager)</div><div contenteditable="true" id="palanca" data-placeholder="¿Qué se puede empujar?" style="font-size:13px;min-height:36px;margin-top:4px;"></div></div>
-      <div class="card" style="border-color:var(--accent);"><div class="card-label" style="color:var(--accent);">Decisiones tomadas</div><div contenteditable="true" id="dec-paid" data-placeholder="¿Qué se decidió?" style="font-size:13px;min-height:36px;margin-top:4px;"></div></div>
+      <div class="card"><div class="card-label">Palanca disponible (Performance Manager)</div><div contenteditable="true" id="palanca" data-placeholder="¿Qué se puede empujar con presupuesto o audiencia?" style="font-size:13px;min-height:36px;margin-top:4px;"></div></div>
+      <div class="card" style="border-color:var(--accent);"><div class="card-label" style="color:var(--accent);">Decisiones tomadas en reunión</div><div contenteditable="true" id="dec-paid" data-placeholder="¿Qué se decidió?" style="font-size:13px;min-height:36px;margin-top:4px;"></div></div>
     </div>
 
-    <!-- SLIDE 4 -->
-    <div class="slide" id="slide-4">
-      <div class="slide-header"><div class="block-tag">Bloque 4</div><h1>Onsite y producto</h1><div class="time-badge">19–25 min · Category + Product Manager</div></div>
+    <!-- SLIDE 5: ONSITE -->
+    <div class="slide" id="slide-5">
+      <div class="slide-header"><div class="block-tag">Bloque 4</div><h1>Onsite y producto</h1><div class="time-badge">22–28 min · Category + Product Manager</div></div>
       <div style="font-size:11px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:0.06em;">Category Manager</div>
       <div class="card"><div class="card-label">¿Campaña implementada en sitio?</div><div class="tgl-group" style="margin-top:8px;"><div class="tgl" onclick="tgl(this,'g')">✅ Sí</div><div class="tgl" onclick="tgl(this,'y')">⚠️ Parcial</div><div class="tgl" onclick="tgl(this,'r')">❌ No</div></div></div>
       <div class="card"><div class="card-label">Estado general del sitio</div><div contenteditable="true" id="estado-sitio" data-placeholder="Descripción breve…" style="font-size:13px;min-height:36px;margin-top:4px;"></div></div>
       <div class="card" style="border-color:var(--accent);"><div class="card-label" style="color:var(--accent);">Bloqueos activos</div>
         <div style="margin-top:6px;display:flex;flex-direction:column;gap:6px;">
-          <div style="display:flex;gap:6px;align-items:flex-start;"><span style="font-size:11px;color:var(--muted);min-width:16px;padding-top:2px;">1.</span><div contenteditable="true" data-placeholder="Bloqueo" style="flex:1;font-size:13px;"></div></div>
-          <div style="display:flex;gap:6px;align-items:flex-start;"><span style="font-size:11px;color:var(--muted);min-width:16px;padding-top:2px;">2.</span><div contenteditable="true" data-placeholder="Bloqueo" style="flex:1;font-size:13px;"></div></div>
-          <div style="display:flex;gap:6px;align-items:flex-start;"><span style="font-size:11px;color:var(--muted);min-width:16px;padding-top:2px;">3.</span><div contenteditable="true" data-placeholder="Bloqueo" style="flex:1;font-size:13px;"></div></div>
+          <div style="display:flex;gap:6px;align-items:flex-start;"><span style="font-size:11px;color:var(--muted);min-width:16px;">1.</span><div contenteditable="true" data-placeholder="Bloqueo" style="flex:1;font-size:13px;"></div></div>
+          <div style="display:flex;gap:6px;align-items:flex-start;"><span style="font-size:11px;color:var(--muted);min-width:16px;">2.</span><div contenteditable="true" data-placeholder="Bloqueo" style="flex:1;font-size:13px;"></div></div>
+          <div style="display:flex;gap:6px;align-items:flex-start;"><span style="font-size:11px;color:var(--muted);min-width:16px;">3.</span><div contenteditable="true" data-placeholder="Bloqueo" style="flex:1;font-size:13px;"></div></div>
         </div>
       </div>
       <div style="font-size:11px;font-weight:600;color:var(--yellow);text-transform:uppercase;letter-spacing:0.06em;">Product Manager</div>
       <div class="card"><div class="card-label">Novedades de producto/stock</div><div contenteditable="true" id="novedades" data-placeholder="¿Quiebres, repuestos, novedades?" style="font-size:13px;min-height:50px;margin-top:4px;"></div></div>
       <div class="card" style="border-color:var(--accent);"><div class="card-label" style="color:var(--accent);">Acciones de carga pendientes</div>
         <div style="margin-top:6px;display:flex;flex-direction:column;gap:6px;">
-          <div style="display:flex;gap:6px;align-items:flex-start;"><span style="font-size:11px;color:var(--muted);min-width:16px;padding-top:2px;">1.</span><div contenteditable="true" id="accion1" data-placeholder="Acción pendiente" style="flex:1;font-size:13px;"></div></div>
-          <div style="display:flex;gap:6px;align-items:flex-start;"><span style="font-size:11px;color:var(--muted);min-width:16px;padding-top:2px;">2.</span><div contenteditable="true" id="accion2" data-placeholder="Acción pendiente" style="flex:1;font-size:13px;"></div></div>
+          <div style="display:flex;gap:6px;"><span style="font-size:11px;color:var(--muted);min-width:16px;">1.</span><div contenteditable="true" id="accion1" data-placeholder="Acción pendiente" style="flex:1;font-size:13px;"></div></div>
+          <div style="display:flex;gap:6px;"><span style="font-size:11px;color:var(--muted);min-width:16px;">2.</span><div contenteditable="true" id="accion2" data-placeholder="Acción pendiente" style="flex:1;font-size:13px;"></div></div>
         </div>
       </div>
-      <div class="card"><div class="card-label">¿Campaña de tienda que necesita soporte digital?</div><div class="tgl-group" style="margin-top:8px;"><div class="tgl" onclick="tgl(this,'y')">Sí — especificar</div><div class="tgl" onclick="tgl(this,'g')">No</div></div><div contenteditable="true" id="camp-tienda" data-placeholder="¿Cuál?" style="font-size:12px;margin-top:6px;color:var(--muted);"></div></div>
+      <div class="card"><div class="card-label">¿Campaña de tienda que necesita soporte digital?</div><div class="tgl-group" style="margin-top:8px;"><div class="tgl" onclick="tgl(this,'y')">Sí</div><div class="tgl" onclick="tgl(this,'g')">No</div></div><div contenteditable="true" id="camp-tienda" data-placeholder="¿Cuál?" style="font-size:12px;margin-top:6px;color:var(--muted);"></div></div>
     </div>
 
-    <!-- SLIDE 5 -->
-    <div class="slide" id="slide-5">
-      <div class="slide-header"><div class="block-tag">Bloque 5</div><h1>Foco de la semana</h1><div class="time-badge">25–28 min · Digital Growth Manager</div></div>
+    <!-- SLIDE 6: FOCO -->
+    <div class="slide" id="slide-6">
+      <div class="slide-header"><div class="block-tag">Bloque 5</div><h1>Foco de la semana</h1><div class="time-badge">28–30 min · Digital Growth Manager</div></div>
       <div style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">La palanca prioritaria de esta semana es:</div>
       <div id="foco-field" class="foco-field" contenteditable="true" data-placeholder="Una sola palanca. La que más mueve la aguja esta semana."></div>
       <div class="card">
@@ -401,32 +505,32 @@ tr:last-child td{border-bottom:none;}
       </div>
     </div>
 
-    <!-- SLIDE 6 -->
-    <div class="slide" id="slide-6">
-      <div class="slide-header"><div class="block-tag">Bloque 6</div><h1>Compromisos de la semana</h1><div class="time-badge">28–30 min · Digital Growth Manager</div></div>
-      <div class="comp-cards-wrap">
+    <!-- SLIDE 7: COMPROMISOS -->
+    <div class="slide" id="slide-7">
+      <div class="slide-header"><div class="block-tag">Bloque 6</div><h1>Compromisos de la semana</h1><div class="time-badge">30–33 min · Digital Growth Manager</div></div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
         <div class="comp-card" id="comp-card-1">
           <div class="comp-card-num">#1</div>
-          <div class="comp-card-field"><div class="comp-card-label">Compromiso</div><div contenteditable="true" id="c1t" data-placeholder="¿Qué exactamente?" class="comp-card-val"></div></div>
+          <div><div class="comp-card-label">Compromiso</div><div contenteditable="true" id="c1t" data-placeholder="¿Qué exactamente?" class="comp-card-val"></div></div>
           <div style="display:flex;gap:8px;">
-            <div class="comp-card-field" style="flex:1;"><div class="comp-card-label">Dueño</div><div contenteditable="true" id="c1du" data-placeholder="¿Quién?" style="font-size:12px;" oninput="checkRes()"></div></div>
-            <div class="comp-card-field" style="flex:1;"><div class="comp-card-label">Fecha</div><div contenteditable="true" id="c1f" data-placeholder="¿Para cuándo?" style="font-size:12px;" oninput="checkRes()"></div></div>
+            <div style="flex:1;"><div class="comp-card-label">Dueño</div><div contenteditable="true" id="c1du" data-placeholder="¿Quién?" style="font-size:12px;" oninput="checkRes()"></div></div>
+            <div style="flex:1;"><div class="comp-card-label">Fecha</div><div contenteditable="true" id="c1f" data-placeholder="¿Para cuándo?" style="font-size:12px;" oninput="checkRes()"></div></div>
           </div>
         </div>
         <div class="comp-card" id="comp-card-2">
           <div class="comp-card-num">#2</div>
-          <div class="comp-card-field"><div class="comp-card-label">Compromiso</div><div contenteditable="true" id="c2t" data-placeholder="¿Qué exactamente?" class="comp-card-val"></div></div>
+          <div><div class="comp-card-label">Compromiso</div><div contenteditable="true" id="c2t" data-placeholder="¿Qué exactamente?" class="comp-card-val"></div></div>
           <div style="display:flex;gap:8px;">
-            <div class="comp-card-field" style="flex:1;"><div class="comp-card-label">Dueño</div><div contenteditable="true" id="c2du" data-placeholder="¿Quién?" style="font-size:12px;" oninput="checkRes()"></div></div>
-            <div class="comp-card-field" style="flex:1;"><div class="comp-card-label">Fecha</div><div contenteditable="true" id="c2f" data-placeholder="¿Para cuándo?" style="font-size:12px;" oninput="checkRes()"></div></div>
+            <div style="flex:1;"><div class="comp-card-label">Dueño</div><div contenteditable="true" id="c2du" data-placeholder="¿Quién?" style="font-size:12px;" oninput="checkRes()"></div></div>
+            <div style="flex:1;"><div class="comp-card-label">Fecha</div><div contenteditable="true" id="c2f" data-placeholder="¿Para cuándo?" style="font-size:12px;" oninput="checkRes()"></div></div>
           </div>
         </div>
         <div class="comp-card" id="comp-card-3">
           <div class="comp-card-num">#3</div>
-          <div class="comp-card-field"><div class="comp-card-label">Compromiso</div><div contenteditable="true" id="c3t" data-placeholder="¿Qué exactamente?" class="comp-card-val"></div></div>
+          <div><div class="comp-card-label">Compromiso</div><div contenteditable="true" id="c3t" data-placeholder="¿Qué exactamente?" class="comp-card-val"></div></div>
           <div style="display:flex;gap:8px;">
-            <div class="comp-card-field" style="flex:1;"><div class="comp-card-label">Dueño</div><div contenteditable="true" id="c3du" data-placeholder="¿Quién?" style="font-size:12px;" oninput="checkRes()"></div></div>
-            <div class="comp-card-field" style="flex:1;"><div class="comp-card-label">Fecha</div><div contenteditable="true" id="c3f" data-placeholder="¿Para cuándo?" style="font-size:12px;" oninput="checkRes()"></div></div>
+            <div style="flex:1;"><div class="comp-card-label">Dueño</div><div contenteditable="true" id="c3du" data-placeholder="¿Quién?" style="font-size:12px;" oninput="checkRes()"></div></div>
+            <div style="flex:1;"><div class="comp-card-label">Fecha</div><div contenteditable="true" id="c3f" data-placeholder="¿Para cuándo?" style="font-size:12px;" oninput="checkRes()"></div></div>
           </div>
         </div>
       </div>
@@ -462,41 +566,188 @@ tr:last-child td{border-bottom:none;}
 </div>
 
 <script>
-const SLIDES=[{id:'slide-0',label:'Portada'},{id:'slide-1',label:'B1 · Compromisos ant.'},{id:'slide-2',label:'B2 · Pulso comercial'},{id:'slide-3',label:'B3 · Paid media'},{id:'slide-4',label:'B4 · Onsite'},{id:'slide-5',label:'B5 · Foco'},{id:'slide-6',label:'B6 · Compromisos'}];
-const BC={'Bold':{a:'#eab308',d:'rgba(234,179,8,0.12)'},'Belsport':{a:'#3b82f6',d:'rgba(59,130,246,0.12)'},'Bamers':{a:'#c47c5a',d:'rgba(196,124,90,0.12)'},'Drops':{a:'#f0f0f0',d:'rgba(240,240,240,0.08)'},'Antihuman':{a:'#ef4444',d:'rgba(239,68,68,0.12)'},'Hoka':{a:'#38bdf8',d:'rgba(56,189,248,0.12)'},'The Lab':{a:'#a0a0a0',d:'rgba(160,160,160,0.12)'}};
+const SLIDES=[
+  {id:'slide-0',label:'Portada'},
+  {id:'slide-1',label:'B1 · Compromisos ant.'},
+  {id:'slide-2',label:'B2 · Pulso comercial'},
+  {id:'slide-3',label:'B2B · Presupuesto'},
+  {id:'slide-4',label:'B3 · Paid media'},
+  {id:'slide-5',label:'B4 · Onsite'},
+  {id:'slide-6',label:'B5 · Foco'},
+  {id:'slide-7',label:'B6 · Compromisos'},
+];
+const BC={
+  'Bold':{a:'#eab308',d:'rgba(234,179,8,0.12)'},
+  'Belsport':{a:'#3b82f6',d:'rgba(59,130,246,0.12)'},
+  'Bamers':{a:'#c47c5a',d:'rgba(196,124,90,0.12)'},
+  'Drops':{a:'#f0f0f0',d:'rgba(240,240,240,0.08)'},
+  'Antihuman':{a:'#ef4444',d:'rgba(239,68,68,0.12)'},
+  'Hoka':{a:'#38bdf8',d:'rgba(56,189,248,0.12)'},
+  'The Lab':{a:'#a0a0a0',d:'rgba(160,160,160,0.12)'}
+};
 let cur=0,tSec=1800,tOn=false,tInt=null,banner=null,saveTO=null,sb=null,viewYear=null,viewWeek=null;
 
-function wk(d){d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));const y=new Date(Date.UTC(d.getUTCFullYear(),0,1));return Math.ceil((((d-y)/86400000)+1)/7);}
-function wkYear(d){d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));return d.getUTCFullYear();}
-function getMonday(year,week){const jan4=new Date(Date.UTC(year,0,4));const dow=jan4.getUTCDay()||7;const mon=new Date(jan4);mon.setUTCDate(jan4.getUTCDate()-(dow-1)+(week-1)*7);return mon;}
-function fmtRange(year,week){const m=getMonday(year,week);const s=new Date(m);s.setUTCDate(m.getUTCDate()+6);const f=d=>d.toLocaleDateString('es-CL',{day:'2-digit',month:'short'});return `${f(m)} – ${f(s)}`;}
+// WEEK HELPERS - ISO week (Mon-Sun)
+function isoWeek(date){
+  const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
+  const day=d.getUTCDay()||7; // Mon=1 ... Sun=7
+  d.setUTCDate(d.getUTCDate()+4-day); // nearest Thu
+  const yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));
+  return Math.ceil((((d-yearStart)/86400000)+1)/7);
+}
+function isoWeekYear(date){
+  const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
+  const day=d.getUTCDay()||7;
+  d.setUTCDate(d.getUTCDate()+4-day);
+  return d.getUTCFullYear();
+}
+function getMondayOfWeek(year,week){
+  // Jan 4 is always in week 1
+  const jan4=new Date(Date.UTC(year,0,4));
+  const jan4Day=jan4.getUTCDay()||7; // Mon=1
+  const monday=new Date(jan4);
+  monday.setUTCDate(jan4.getUTCDate()-(jan4Day-1)+(week-1)*7);
+  return monday;
+}
+function formatWeekRange(year,week){
+  const mon=getMondayOfWeek(year,week);
+  const sun=new Date(mon);sun.setUTCDate(mon.getUTCDate()+6);
+  const fmt=d=>d.toLocaleDateString('es-CL',{day:'2-digit',month:'short',timeZone:'UTC'});
+  return `${fmt(mon)} – ${fmt(sun)}`;
+}
 
-function changeWeek(d){let w=viewWeek+d,y=viewYear;if(w>52){w=1;y++;}else if(w<1){w=52;y--;}viewWeek=w;viewYear=y;updateWeekDisplay();if(banner)loadSession(banner);}
-function goToCurrentWeek(){const n=new Date();viewWeek=wk(n);viewYear=wkYear(n);updateWeekDisplay();if(banner)loadSession(banner);}
+function changeWeek(delta){
+  let w=viewWeek+delta,y=viewYear;
+  // handle year boundaries
+  if(w>52){
+    // check if week 53 exists for this year
+    const dec28=new Date(Date.UTC(y,11,28));
+    const maxWeek=isoWeek(dec28);
+    if(w>maxWeek){w=1;y++;}
+  }else if(w<1){
+    y--;
+    const dec28prev=new Date(Date.UTC(y,11,28));
+    w=isoWeek(dec28prev);
+  }
+  viewWeek=w;viewYear=y;
+  updateWeekDisplay();
+  if(banner)loadSession(banner);
+}
+function goToCurrentWeek(){
+  const n=new Date();viewWeek=isoWeek(n);viewYear=isoWeekYear(n);
+  updateWeekDisplay();if(banner)loadSession(banner);
+}
 function updateWeekDisplay(){
-  const n=new Date(),cw=wk(n),cy=wkYear(n);
+  const n=new Date();const cw=isoWeek(n);const cy=isoWeekYear(n);
   document.getElementById('wk-num').textContent=`S${viewWeek}`;
-  document.getElementById('wk-label').textContent=fmtRange(viewYear,viewWeek);
+  document.getElementById('wk-label').textContent=formatWeekRange(viewYear,viewWeek);
   document.getElementById('wk-year').textContent=viewYear;
   document.getElementById('header-meta').textContent=`S${viewWeek} · ${viewYear}`;
   const st=document.getElementById('wk-status'),bh=document.getElementById('btn-hoy');
-  if(viewWeek===cw&&viewYear===cy){st.className='wk-current';st.textContent='● Semana actual';bh.style.display='none';}
-  else if(viewYear<cy||(viewYear===cy&&viewWeek<cw)){st.className='wk-past';st.textContent='↑ Semana pasada';bh.style.display='block';}
-  else{st.className='wk-future';st.textContent='→ Semana futura';bh.style.display='block';}
+  if(viewWeek===cw&&viewYear===cy){
+    st.className='wk-current';st.textContent='● Semana actual';bh.style.display='none';
+  }else if(viewYear<cy||(viewYear===cy&&viewWeek<cw)){
+    st.className='wk-past';st.textContent='↑ Semana pasada';bh.style.display='block';
+  }else{
+    st.className='wk-future';st.textContent='→ Semana futura';bh.style.display='block';
+  }
 }
 
+// CALCULATOR
+function parseNum(str){if(!str)return NaN;return parseFloat(str.toString().replace(/\./g,'').replace(',','.').replace(/[^0-9.\-]/g,''));}
+function fmtNum(n){if(isNaN(n))return '—';return Math.round(n).toLocaleString('es-CL');}
+
+function getVal(mobileId,desktopId){
+  // prefer desktop if visible, else mobile
+  const desktop=window.innerWidth>=768;
+  const id=desktop?(desktopId||mobileId):mobileId;
+  const el=document.getElementById(id);
+  return el?el.value||'':'';
+}
+
+function calcGap(metric){
+  const ids={
+    v:{real:['m-vr','d-vr'],pres:['m-vp','d-vp'],gapM:'m-vgap',gapD:'d-vgap'},
+    m:{real:['m-mr','d-mr'],pres:['m-mp','d-mp'],gapM:'m-mgap',gapD:'d-mgap'},
+    c:{real:['m-cr','d-cr'],pres:['m-cp','d-cp'],gapM:'m-cgap',gapD:'d-cgap'},
+  };
+  const id=ids[metric];if(!id)return;
+  const rv=parseNum(document.getElementById(id.real[0])?.value||document.getElementById(id.real[1])?.value||'');
+  const pv=parseNum(document.getElementById(id.pres[0])?.value||document.getElementById(id.pres[1])?.value||'');
+  let txt='—',color='var(--muted)';
+  if(!isNaN(rv)&&!isNaN(pv)&&pv!==0){
+    const pct=((rv-pv)/pv*100).toFixed(1);
+    txt=`${pct>0?'+':''}${pct}%`;
+    color=pct>=0?'var(--green)':'var(--red)';
+  }
+  [id.gapM,id.gapD].forEach(eid=>{const el=document.getElementById(eid);if(el){el.textContent=txt;el.style.color=color;}});
+}
+
+function calcSesiones(){
+  // Get values from whichever version is active
+  const isDesk=window.innerWidth>=768;
+  const tcStr=isDesk?(document.getElementById('d-tcr')?.value):(document.getElementById('m-tcr')?.value);
+  const txStr=isDesk?(document.getElementById('d-txr')?.value):(document.getElementById('m-txr')?.value);
+  const ventaObjStr=document.getElementById('p-venta')?.value;
+
+  const tc=parseNum(tcStr);  // e.g. 1.5 (%)
+  const tx=parseNum(txStr);  // e.g. 45000
+  const vObj=parseNum(ventaObjStr);
+
+  // Update reference display
+  const refTc=document.getElementById('ref-tc');
+  const refTx=document.getElementById('ref-tx');
+  if(refTc)refTc.textContent=isNaN(tc)?'—':`${tc}%`;
+  if(refTx)refTx.textContent=isNaN(tx)?'—':fmtNum(tx);
+
+  const sesEl=document.getElementById('calc-sesiones');
+  const descEl=document.getElementById('calc-desc');
+  const detailEl=document.getElementById('calc-detail');
+
+  if(isNaN(tc)||isNaN(tx)||tc===0||tx===0||isNaN(vObj)){
+    if(sesEl)sesEl.textContent='—';
+    if(descEl)descEl.textContent='Ingresa la venta objetivo (B2B) y TC + TX reales (Bloque 2)';
+    if(detailEl)detailEl.textContent='';
+    return;
+  }
+
+  // sesiones necesarias = venta_obj / (tc/100 * tx)
+  const sesNec=vObj/((tc/100)*tx);
+  if(sesEl)sesEl.textContent=fmtNum(sesNec);
+  if(descEl)descEl.textContent=`Para ${fmtNum(vObj)} en venta, manteniendo TC ${tc}% y TX $${fmtNum(tx)}`;
+
+  // Current sessions for comparison
+  const srStr=isDesk?(document.getElementById('d-sr')?.value):(document.getElementById('m-sr')?.value);
+  const srReal=parseNum(srStr);
+  if(!isNaN(srReal)&&detailEl){
+    const diff=sesNec-srReal;
+    const pctDiff=(diff/srReal*100).toFixed(1);
+    const dir=diff>0?'↑ faltan':'↓ sobran';
+    const col=diff>0?'color:var(--yellow)':'color:var(--green)';
+    detailEl.innerHTML=`Sesiones reales esta semana: <strong>${fmtNum(srReal)}</strong><br><span style="${col}">${dir} ${fmtNum(Math.abs(diff))} sesiones (${Math.abs(pctDiff)}%)</span>`;
+  }else if(detailEl){
+    detailEl.textContent='';
+  }
+}
+
+// HELPERS
 function g(id){return(document.getElementById(id)||{}).textContent||'';}
 function gi(id){return(document.getElementById(id)||{}).value||'';}
 function s(id,v){const e=document.getElementById(id);if(e)e.textContent=v||'';}
 function si(id,v){const e=document.getElementById(id);if(e)e.value=v||'';}
+function cpct(inp){const v=parseFloat(inp.value.replace('%','').replace(',','.'));inp.style.color=isNaN(v)?'':(v>=0?'#22c55e':'#ef4444');}
 
+// SUPABASE
 async function initSupabase(){
   const url=localStorage.getItem('sb_url'),key=localStorage.getItem('sb_key');
   if(!url||!key){showSetup();return;}
-  try{sb=supabase.createClient(url,key);const{error}=await sb.from('sesiones').select('id').limit(1);
-  if(error&&error.code!=='42P01'){setDbStatus('err','✕');showSetup();return;}
-  setDbStatus('ok','● BD');document.getElementById('setup-modal').classList.add('hidden');}
-  catch(e){setDbStatus('err','✕');showSetup();}
+  try{
+    sb=supabase.createClient(url,key);
+    const{error}=await sb.from('sesiones').select('id').limit(1);
+    if(error&&error.code!=='42P01'){setDbStatus('err','✕');showSetup();return;}
+    setDbStatus('ok','● BD');
+    document.getElementById('setup-modal').classList.add('hidden');
+  }catch(e){setDbStatus('err','✕');showSetup();}
 }
 function setDbStatus(cls,txt){const el=document.getElementById('db-status');el.className=cls;el.textContent=txt;}
 function showSetup(){document.getElementById('setup-modal').classList.remove('hidden');}
@@ -507,29 +758,66 @@ async function connectSupabase(){
 }
 
 function dbKey(){return `${banner}:${viewYear}:W${viewWeek}`;}
+
 function collectData(){
   return{session_key:dbKey(),banner,ts:new Date().toISOString(),
-    c1t:g('c1t'),c1du:g('c1du'),c1f:g('c1f'),c2t:g('c2t'),c2du:g('c2du'),c2f:g('c2f'),c3t:g('c3t'),c3du:g('c3du'),c3f:g('c3f'),
+    // Bloque 6 compromisos
+    c1t:g('c1t'),c1du:g('c1du'),c1f:g('c1f'),
+    c2t:g('c2t'),c2du:g('c2du'),c2f:g('c2f'),
+    c3t:g('c3t'),c3du:g('c3du'),c3f:g('c3f'),
     foco:g('foco-field'),bloqueos_ant:g('bloqueos-ant'),backlog:g('backlog'),urg_txt:g('urg-txt'),
-    acelero:g('acelero'),cayo:g('cayo'),diagnostico:g('diagnostico'),palanca:g('palanca'),dec_paid:g('dec-paid'),
-    estado_sitio:g('estado-sitio'),novedades:g('novedades'),accion1:g('accion1'),accion2:g('accion2'),camp_tienda:g('camp-tienda'),
-    m_vr:gi('m-vr'),m_vo:gi('m-vo'),m_vly:gi('m-vly'),m_vlw:gi('m-vlw'),
-    m_sr:gi('m-sr'),m_so:gi('m-so'),m_sly:gi('m-sly'),m_slw:gi('m-slw'),
-    m_cr:gi('m-cr'),m_co:gi('m-co'),m_cly:gi('m-cly'),m_clw:gi('m-clw'),
-    m_tr:gi('m-tr'),m_to:gi('m-to'),m_tly:gi('m-tly'),m_tlw:gi('m-tlw'),
-    c1n:g('c1n'),c1c:g('c1c'),c1p:g('c1p'),c1v:g('c1v'),c2n:g('c2n'),c2c:g('c2c'),c2p:g('c2p'),c2v:g('c2v'),
-    c3n:g('c3n'),c3c:g('c3c'),c3p:g('c3p'),c3v:g('c3v'),c4n:g('c4n'),c4c:g('c4c'),c4p:g('c4p'),c4v:g('c4v'),
-    c5n:g('c5n'),c5c:g('c5c'),c5p:g('c5p'),c5v:g('c5v'),semaforo:document.getElementById('sem-txt').textContent,
-    pa1t:g('pa1t'),pa1d:g('pa1d'),pa2t:g('pa2t'),pa2d:g('pa2d'),pa3t:g('pa3t'),pa3d:g('pa3d')};
+    acelero:g('acelero'),cayo:g('cayo'),diagnostico:g('diagnostico'),
+    palanca:g('palanca'),dec_paid:g('dec-paid'),
+    estado_sitio:g('estado-sitio'),novedades:g('novedades'),
+    accion1:g('accion1'),accion2:g('accion2'),camp_tienda:g('camp-tienda'),
+    presup_notas:g('presup-notas'),
+    // metrics mobile (source of truth, synced from desktop too)
+    m_vr:gi('m-vr')||gi('d-vr'),m_vp:gi('m-vp')||gi('d-vp'),m_vlw:gi('m-vlw')||gi('d-vlw'),m_vly:gi('m-vly')||gi('d-vly'),
+    m_mr:gi('m-mr')||gi('d-mr'),m_mp:gi('m-mp')||gi('d-mp'),m_mlw:gi('m-mlw')||gi('d-mlw'),m_mly:gi('m-mly')||gi('d-mly'),
+    m_cr:gi('m-cr')||gi('d-cr'),m_cp:gi('m-cp')||gi('d-cp'),m_clw:gi('m-clw')||gi('d-clw'),m_cly:gi('m-cly')||gi('d-cly'),
+    m_sr:gi('m-sr')||gi('d-sr'),m_sp:gi('m-sp')||gi('d-sp'),m_slw:gi('m-slw')||gi('d-slw'),m_sly:gi('m-sly')||gi('d-sly'),
+    m_tcr:gi('m-tcr')||gi('d-tcr'),m_tcp:gi('m-tcp')||gi('d-tcp'),m_tclw:gi('m-tclw')||gi('d-tclw'),m_tcly:gi('m-tcly')||gi('d-tcly'),
+    m_txr:gi('m-txr')||gi('d-txr'),m_txp:gi('m-txp')||gi('d-txp'),m_txlw:gi('m-txlw')||gi('d-txlw'),m_txly:gi('m-txly')||gi('d-txly'),
+    // presupuesto
+    p_venta:gi('p-venta'),p_contrib:gi('p-contrib'),p_margen:gi('p-margen'),
+    // campaigns
+    c1n:g('c1n'),c1c:g('c1c'),c1p:g('c1p'),c1v:g('c1v'),
+    c2n:g('c2n'),c2c:g('c2c'),c2p:g('c2p'),c2v:g('c2v'),
+    c3n:g('c3n'),c3c:g('c3c'),c3p:g('c3p'),c3v:g('c3v'),
+    c4n:g('c4n'),c4c:g('c4c'),c4p:g('c4p'),c4v:g('c4v'),
+    c5n:g('c5n'),c5c:g('c5c'),c5p:g('c5p'),c5v:g('c5v'),
+    semaforo:document.getElementById('sem-txt').textContent,
+    pa1t:g('pa1t'),pa1d:g('pa1d'),pa2t:g('pa2t'),pa2d:g('pa2d'),pa3t:g('pa3t'),pa3d:g('pa3d')
+  };
+}
+
+function syncMetrics(d){
+  // set both mobile and desktop inputs
+  const pairs=[
+    ['m-vr','d-vr',d.m_vr],['m-vp','d-vp',d.m_vp],['m-vlw','d-vlw',d.m_vlw],['m-vly','d-vly',d.m_vly],
+    ['m-mr','d-mr',d.m_mr],['m-mp','d-mp',d.m_mp],['m-mlw','d-mlw',d.m_mlw],['m-mly','d-mly',d.m_mly],
+    ['m-cr','d-cr',d.m_cr],['m-cp','d-cp',d.m_cp],['m-clw','d-clw',d.m_clw],['m-cly','d-cly',d.m_cly],
+    ['m-sr','d-sr',d.m_sr],['m-sp','d-sp',d.m_sp],['m-slw','d-slw',d.m_slw],['m-sly','d-sly',d.m_sly],
+    ['m-tcr','d-tcr',d.m_tcr],['m-tcp','d-tcp',d.m_tcp],['m-tclw','d-tclw',d.m_tclw],['m-tcly','d-tcly',d.m_tcly],
+    ['m-txr','d-txr',d.m_txr],['m-txp','d-txp',d.m_txp],['m-txlw','d-txlw',d.m_txlw],['m-txly','d-txly',d.m_txly],
+  ];
+  pairs.forEach(([mob,desk,val])=>{si(mob,val);si(desk,val);});
 }
 
 function clearFields(){
-  ['c1t','c1du','c1f','c2t','c2du','c2f','c3t','c3du','c3f','foco-field','bloqueos-ant','backlog','urg-txt',
-   'acelero','cayo','diagnostico','palanca','dec-paid','estado-sitio','novedades','accion1','accion2','camp-tienda',
-   'pa1t','pa1d','pa2t','pa2d','pa3t','pa3d',
+  ['c1t','c1du','c1f','c2t','c2du','c2f','c3t','c3du','c3f',
+   'foco-field','bloqueos-ant','backlog','urg-txt','acelero','cayo','diagnostico',
+   'palanca','dec-paid','estado-sitio','novedades','accion1','accion2','camp-tienda',
+   'presup-notas','pa1t','pa1d','pa2t','pa2d','pa3t','pa3d',
    'c1n','c1c','c1p','c1v','c2n','c2c','c2p','c2v','c3n','c3c','c3p','c3v','c4n','c4c','c4p','c4v','c5n','c5c','c5p','c5v'
   ].forEach(id=>s(id,''));
-  ['m-vr','m-vo','m-vly','m-vlw','m-sr','m-so','m-sly','m-slw','m-cr','m-co','m-cly','m-clw','m-tr','m-to','m-tly','m-tlw'
+  ['m-vr','m-vp','m-vlw','m-vly','m-mr','m-mp','m-mlw','m-mly',
+   'm-cr','m-cp','m-clw','m-cly','m-sr','m-sp','m-slw','m-sly',
+   'm-tcr','m-tcp','m-tclw','m-tcly','m-txr','m-txp','m-txlw','m-txly',
+   'd-vr','d-vp','d-vlw','d-vly','d-mr','d-mp','d-mlw','d-mly',
+   'd-cr','d-cp','d-clw','d-cly','d-sr','d-sp','d-slw','d-sly',
+   'd-tcr','d-tcp','d-tclw','d-tcly','d-txr','d-txp','d-txlw','d-txly',
+   'p-venta','p-contrib','p-margen'
   ].forEach(id=>si(id,''));
   document.querySelectorAll('.tgl').forEach(t=>t.classList.remove('g','y','r','b'));
   ['prev-card-1','prev-card-2','prev-card-3'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('inherited');});
@@ -537,21 +825,30 @@ function clearFields(){
   document.getElementById('resumen-card').classList.remove('visible');
   document.getElementById('semaforo').className='semaforo';
   document.getElementById('sem-txt').textContent='Marca el estado de cada compromiso';
+  ['m-vgap','m-mgap','m-cgap','d-vgap','d-mgap','d-cgap'].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent='—';el.style.color='var(--muted)';}});
+  const cs=document.getElementById('calc-sesiones');if(cs)cs.textContent='—';
+  const cd=document.getElementById('calc-desc');if(cd)cd.textContent='Ingresa la venta objetivo y los datos del Bloque 2';
+  const cdet=document.getElementById('calc-detail');if(cdet)cdet.textContent='';
 }
 
 function restoreData(d){
   if(!d)return;
   ['c1t','c1du','c1f','c2t','c2du','c2f','c3t','c3du','c3f'].forEach(k=>s(k,d[k]));
   s('foco-field',d.foco);s('bloqueos-ant',d.bloqueos_ant);s('backlog',d.backlog);s('urg-txt',d.urg_txt);
-  s('acelero',d.acelero);s('cayo',d.cayo);s('diagnostico',d.diagnostico);s('palanca',d.palanca);s('dec-paid',d.dec_paid);
-  s('estado-sitio',d.estado_sitio);s('novedades',d.novedades);s('accion1',d.accion1);s('accion2',d.accion2);s('camp-tienda',d.camp_tienda);
-  ['m_vr','m_vo','m_vly','m_vlw','m_sr','m_so','m_sly','m_slw','m_cr','m_co','m_cly','m_clw','m_tr','m_to','m_tly','m_tlw'
-  ].forEach(k=>si(k.replace('_','-'),d[k]));
+  s('acelero',d.acelero);s('cayo',d.cayo);s('diagnostico',d.diagnostico);
+  s('palanca',d.palanca);s('dec-paid',d.dec_paid);
+  s('estado-sitio',d.estado_sitio);s('novedades',d.novedades);
+  s('accion1',d.accion1);s('accion2',d.accion2);s('camp-tienda',d.camp_tienda);
+  s('presup-notas',d.presup_notas);
+  si('p-venta',d.p_venta);si('p-contrib',d.p_contrib);si('p-margen',d.p_margen);
+  syncMetrics(d);
   ['c1n','c1c','c1p','c1v','c2n','c2c','c2p','c2v','c3n','c3c','c3p','c3v','c4n','c4c','c4p','c4v','c5n','c5c','c5p','c5v'].forEach(k=>s(k,d[k]));
   if(d.pa1t)s('pa1t',d.pa1t);if(d.pa1d)s('pa1d',d.pa1d);
   if(d.pa2t)s('pa2t',d.pa2t);if(d.pa2d)s('pa2d',d.pa2d);
   if(d.pa3t)s('pa3t',d.pa3t);if(d.pa3d)s('pa3d',d.pa3d);
   if(d.compromisos_heredados)injectHeredados(d.compromisos_heredados,d.prev_semana);
+  // recalc
+  setTimeout(()=>{calcGap('v');calcGap('m');calcGap('c');calcSesiones();},100);
 }
 
 async function save(){
@@ -560,7 +857,8 @@ async function save(){
   saveTO=setTimeout(async()=>{
     setSaveInd('...',false);
     const{error}=await sb.from('sesiones').upsert(collectData(),{onConflict:'session_key'});
-    if(error){setSaveInd('✕',false);console.error(error);}else setSaveInd('✓',true);
+    if(error){setSaveInd('✕',false);console.error(error);}
+    else setSaveInd('✓',true);
   },800);
 }
 function setSaveInd(txt,ok){const el=document.getElementById('save-ind');el.textContent=txt;el.className='save-ind'+(ok?' ok':'');}
@@ -571,25 +869,34 @@ async function loadSession(b){
   setSaveInd('...',false);clearFields();
   const{data}=await sb.from('sesiones').select('*').eq('session_key',k).single();
   if(data){restoreData(data);document.getElementById('estado-sesion').textContent='Sesión cargada ✓';setSaveInd('✓',true);}
-  else{document.getElementById('estado-sesion').textContent='Sesión vacía';setSaveInd('—',false);}
+  else{document.getElementById('estado-sesion').textContent='Sesión vacía — lista para completar';setSaveInd('—',false);}
 }
 
 async function nuevaSemana(){
   if(!banner){alert('Primero selecciona un banner.');return;}
-  const comps=[{t:g('c1t'),du:g('c1du'),f:g('c1f')},{t:g('c2t'),du:g('c2du'),f:g('c2f')},{t:g('c3t'),du:g('c3du'),f:g('c3f')}].filter(c=>c.t.trim());
+  const comps=[
+    {t:g('c1t'),du:g('c1du'),f:g('c1f')},
+    {t:g('c2t'),du:g('c2du'),f:g('c2f')},
+    {t:g('c3t'),du:g('c3du'),f:g('c3f')}
+  ].filter(c=>c.t.trim());
   if(!comps.length){alert('No hay compromisos en el Bloque 6 para traspasar.');return;}
   await save();
-  let nw=viewWeek+1,ny=viewYear;if(nw>52){nw=1;ny++;}
+  // next week
+  let nw=viewWeek+1,ny=viewYear;
+  const dec28=new Date(Date.UTC(ny,11,28));
+  if(nw>isoWeek(dec28)){nw=1;ny++;}
   const nk=`${banner}:${ny}:W${nw}`;
-  let nd={};try{const ex=await sb.from('sesiones').select('*').eq('session_key',nk).single();if(ex.data)nd=ex.data;}catch(e){}
+  let nd={};
+  try{const ex=await sb.from('sesiones').select('*').eq('session_key',nk).single();if(ex.data)nd=ex.data;}catch(e){}
   nd.session_key=nk;nd.banner=banner;nd.ts=new Date().toISOString();
   nd.pa1t=comps[0]?.t||'';nd.pa1d=comps[0]?.du||'';
   nd.pa2t=comps[1]?.t||'';nd.pa2d=comps[1]?.du||'';
   nd.pa3t=comps[2]?.t||'';nd.pa3d=comps[2]?.du||'';
-  nd.compromisos_heredados=JSON.stringify(comps);nd.prev_semana=`S${viewWeek}/${viewYear}`;
+  nd.compromisos_heredados=JSON.stringify(comps);
+  nd.prev_semana=`S${viewWeek}/${viewYear}`;
   const{error}=await sb.from('sesiones').upsert(nd,{onConflict:'session_key'});
   if(error)alert('Error: '+error.message);
-  else alert(`✓ S${viewWeek} cerrada.\n→ Compromisos en S${nw}:\n${comps.map((c,i)=>`${i+1}. ${c.t}`).join('\n')}`);
+  else alert(`✓ S${viewWeek}/${viewYear} cerrada.\n→ Compromisos traspasados a S${nw}/${ny}:\n${comps.map((c,i)=>`${i+1}. ${c.t}`).join('\n')}`);
 }
 
 function injectHeredados(comps,prevSem){
@@ -602,7 +909,7 @@ function injectHeredados(comps,prevSem){
     const card=document.getElementById(cardId);if(card)card.classList.add('inherited');
   });
   const info=document.getElementById('comp-ant-info');
-  if(info){info.textContent=`↓ Heredados de ${prevSem||'semana anterior'}`;info.style.display='block';}
+  if(info){info.textContent=`↓ Compromisos heredados de ${prevSem||'semana anterior'}`;info.style.display='block';}
 }
 
 async function toggleHist(){
@@ -620,12 +927,16 @@ async function toggleHist(){
     const div=document.createElement('div');div.className='hist-card';
     div.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span style="font-size:13px;font-weight:600;color:var(--accent);">${d.banner||'—'}</span><span style="font-size:10px;color:var(--muted);">${parts?parts[3]+'/'+parts[2]:'—'} · ${d.ts?new Date(d.ts).toLocaleDateString('es-CL'):'—'}</span></div><div style="font-size:12px;line-height:1.6;">${comps.length?comps.map((c,i)=>`${i+1}. ${c}`).join('<br>'):'<span style="color:var(--muted)">Sin compromisos</span>'}</div>${d.foco?`<div style="margin-top:4px;font-size:11px;color:var(--accent);">Foco: ${d.foco}</div>`:''}`;
     div.onclick=()=>{
-      if(parts&&banner===d.banner){viewYear=parseInt(parts[2]);viewWeek=parseInt(parts[3].replace('W',''));updateWeekDisplay();loadSession(d.banner);toggleHist();goS(0);}
+      if(parts&&banner===d.banner){
+        viewYear=parseInt(parts[2]);viewWeek=parseInt(parts[3].replace('W',''));
+        updateWeekDisplay();loadSession(d.banner);toggleHist();goS(0);
+      }
     };
     document.getElementById('hist-list').appendChild(div);
   });
 }
 
+// NAV
 function buildDots(){const c=document.getElementById('dots');c.innerHTML='';SLIDES.forEach((sl,i)=>{const d=document.createElement('div');d.className='dot'+(i===cur?' active':'');d.onclick=()=>goS(i);c.appendChild(d);});}
 function updDots(){document.querySelectorAll('.dot').forEach((d,i)=>{d.className='dot'+(i===cur?' active':i<cur?' done':'');});}
 function updNav(){document.getElementById('btn-prev').disabled=cur===0;document.getElementById('btn-next').disabled=cur===SLIDES.length-1;document.getElementById('slide-label').textContent=SLIDES[cur].label;updDots();}
@@ -633,6 +944,7 @@ function goS(n){document.getElementById(SLIDES[cur].id).classList.remove('active
 function nextS(){if(cur<SLIDES.length-1)goS(cur+1);}
 function prevS(){if(cur>0)goS(cur-1);}
 
+// TIMER
 function updTimer(){const m=Math.floor(tSec/60),s=tSec%60,el=document.getElementById('timer');el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');el.className=tSec<=120?'urgent':tSec<=300?'warning':'';}
 function toggleTimer(){if(tOn){clearInterval(tInt);tOn=false;document.getElementById('timer-btn').textContent='▶';}else{tOn=true;document.getElementById('timer-btn').textContent='⏸';tInt=setInterval(()=>{if(tSec>0){tSec--;updTimer();}else{clearInterval(tInt);tOn=false;document.getElementById('timer-btn').textContent='▶';}},1000);}}
 function resetTimer(){clearInterval(tInt);tOn=false;tSec=1800;updTimer();document.getElementById('timer-btn').textContent='▶';}
@@ -651,7 +963,7 @@ function selectBanner(el,silent){
 function tp(el){el.classList.toggle('present');save();}
 function tgl(el,cls){el.parentElement.querySelectorAll('.tgl').forEach(t=>t.classList.remove('g','y','r','b'));el.classList.add(cls);updSemaforo();save();}
 function updSemaforo(){
-  const cards=document.querySelectorAll('#prev-cards .comp-card');let ej=0,tot=0;
+  const cards=document.querySelectorAll('#slide-1 .comp-card');let ej=0,tot=0;
   cards.forEach(c=>{const h=c.querySelector('.tgl.g,.tgl.y,.tgl.r');if(h){tot++;if(c.querySelector('.tgl.g'))ej++;}});
   if(!tot)return;
   const el=document.getElementById('semaforo'),txt=document.getElementById('sem-txt');el.className='semaforo';
@@ -659,25 +971,47 @@ function updSemaforo(){
   else if(ej>=tot/2){el.classList.add('sa');txt.textContent=`${ej}/${tot} ejecutados — revisar bloqueo`;}
   else{el.classList.add('sr');txt.textContent=`${ej}/${tot} ejecutados — prioridad de análisis`;}
 }
-function setUrg(v){document.getElementById('urg-si').classList.remove('y');document.getElementById('urg-no').classList.remove('g');document.getElementById('urg-desc').style.display=v?'block':'none';if(v)document.getElementById('urg-si').classList.add('y');else document.getElementById('urg-no').classList.add('g');}
-function cpct(inp){const v=parseFloat(inp.value.replace('%','').replace(',','.'));inp.style.color=isNaN(v)?'':(v>=0?'#22c55e':'#ef4444');}
+function setUrg(v){
+  document.getElementById('urg-si').classList.remove('y');
+  document.getElementById('urg-no').classList.remove('g');
+  document.getElementById('urg-desc').style.display=v?'block':'none';
+  if(v)document.getElementById('urg-si').classList.add('y');
+  else document.getElementById('urg-no').classList.add('g');
+}
+
 function checkRes(){const d=g('c1du'),f=g('c1f');if(d.trim()&&f.trim())mostrarRes();save();}
 function mostrarRes(){
   document.getElementById('resumen-card').classList.add('visible');
-  s('rb',banner||'Sin definir');s('rs',document.getElementById('sem-txt').textContent);
+  s('rb',banner||'Sin definir');
+  s('rs',document.getElementById('sem-txt').textContent);
   s('rf',(g('foco-field')||'').trim()||'(sin definir)');
-  const comps=[];for(let i=1;i<=3;i++){const t=g('c'+i+'t'),d=g('c'+i+'du'),f=g('c'+i+'f');if(t||d||f)comps.push(`${i}. ${t||'—'} · ${d||'—'} · ${f||'—'}`);}
+  const comps=[];
+  for(let i=1;i<=3;i++){const t=g('c'+i+'t'),d=g('c'+i+'du'),f=g('c'+i+'f');if(t||d||f)comps.push(`${i}. ${t||'—'} · ${d||'—'} · ${f||'—'}`);}
   document.getElementById('rc').innerHTML=comps.map(c=>`<div style="padding:4px 0;border-bottom:1px solid var(--border);">${c}</div>`).join('');
 }
 function exportar(){
-  const foco=(g('foco-field')||'').trim()||'(sin definir)',sem=document.getElementById('sem-txt').textContent;
-  let txt=`--- CÉLULA DIGITAL YNK · ${(banner||'').toUpperCase()} · S${viewWeek}/${viewYear} ---\n\n📊 COMPROMISOS ANTERIORES: ${sem}\n\n🎯 FOCO DE LA SEMANA:\n${foco}\n\n✅ COMPROMISOS:\n`;
-  for(let i=1;i<=3;i++){const t=g('c'+i+'t').trim(),d=g('c'+i+'du').trim(),f=g('c'+i+'f').trim();if(t||d||f)txt+=`${i}. ${t||'—'} → ${d||'—'} · ${f||'—'}\n`;}
-  navigator.clipboard.writeText(txt).then(()=>{const btn=document.querySelector('.export-btn'),orig=btn.textContent;btn.textContent='✓ Copiado';setTimeout(()=>btn.textContent=orig,2000);}).catch(()=>alert(txt));
+  const foco=(g('foco-field')||'').trim()||'(sin definir)';
+  const sem=document.getElementById('sem-txt').textContent;
+  let txt=`--- CÉLULA DIGITAL YNK · ${(banner||'').toUpperCase()} · S${viewWeek}/${viewYear} ---\n`;
+  txt+=`${formatWeekRange(viewYear,viewWeek)}\n\n`;
+  txt+=`📊 COMPROMISOS ANTERIORES: ${sem}\n\n`;
+  txt+=`🎯 FOCO DE LA SEMANA:\n${foco}\n\n✅ COMPROMISOS:\n`;
+  for(let i=1;i<=3;i++){
+    const t=g('c'+i+'t').trim(),d=g('c'+i+'du').trim(),f=g('c'+i+'f').trim();
+    if(t||d||f)txt+=`${i}. ${t||'—'} → ${d||'—'} · ${f||'—'}\n`;
+  }
+  navigator.clipboard.writeText(txt).then(()=>{
+    const btn=document.querySelector('.export-btn'),orig=btn.textContent;
+    btn.textContent='✓ Copiado';setTimeout(()=>btn.textContent=orig,2000);
+  }).catch(()=>alert(txt));
 }
-function toggleBacklog(){const b=document.getElementById('backlog-body'),t=document.querySelector('.backlog-toggle');b.classList.toggle('open');t.textContent=b.classList.contains('open')?'▾ Backlog':'▸ Backlog';}
+function toggleBacklog(){
+  const b=document.getElementById('backlog-body'),t=document.querySelector('.backlog-toggle');
+  b.classList.toggle('open');
+  t.textContent=b.classList.contains('open')?'▾ Backlog':'▸ Backlog';
+}
 
-// Touch swipe
+// TOUCH SWIPE
 let tx=null;
 document.getElementById('slides').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
 document.getElementById('slides').addEventListener('touchend',e=>{
@@ -685,15 +1019,34 @@ document.getElementById('slides').addEventListener('touchend',e=>{
   if(Math.abs(dx)>60){if(dx<0)nextS();else prevS();}
 },{passive:true});
 
-document.addEventListener('input',()=>save());
-document.addEventListener('click',e=>{if(e.target.classList.contains('tgl')||e.target.classList.contains('participant'))save();});
-document.addEventListener('keydown',e=>{const a=document.activeElement;if(a&&(a.isContentEditable||a.tagName==='INPUT'))return;if(e.key==='ArrowRight')nextS();if(e.key==='ArrowLeft')prevS();});
+// AUTOSAVE
+document.addEventListener('input',e=>{
+  // sync desktop ↔ mobile metric fields
+  const id=e.target.id;
+  if(id&&id.startsWith('d-')){
+    const mob=id.replace('d-','m-');si(mob,e.target.value);
+  }else if(id&&id.startsWith('m-')){
+    const desk=id.replace('m-','d-');si(desk,e.target.value);
+  }
+  save();
+});
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('tgl')||e.target.classList.contains('participant'))save();
+});
+document.addEventListener('keydown',e=>{
+  const a=document.activeElement;
+  if(a&&(a.isContentEditable||a.tagName==='INPUT'))return;
+  if(e.key==='ArrowRight')nextS();if(e.key==='ArrowLeft')prevS();
+});
 
+// INIT
 (function(){
   buildDots();updNav();updTimer();
-  const n=new Date();viewWeek=wk(n);viewYear=wkYear(n);
+  const n=new Date();
+  viewWeek=isoWeek(n);viewYear=isoWeekYear(n);
   document.getElementById('fecha-display').textContent=n.toLocaleDateString('es-CL',{day:'2-digit',month:'long',year:'numeric'});
-  updateWeekDisplay();initSupabase();
+  updateWeekDisplay();
+  initSupabase();
 })();
 </script>
 </body>
